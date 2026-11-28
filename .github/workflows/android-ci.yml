@@ -74,38 +74,33 @@ jobs:
         if: steps.aar-cache.outputs.cache-hit != 'true'
         run: |
           set -uo pipefail
-          SDKMANAGER="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
           {
             echo "ANDROID_HOME=${ANDROID_HOME:-unset}"
-            echo "sdkmanager exists=$([ -x "$SDKMANAGER" ] && echo yes || echo no)"
-            echo "--- available ndk / platform packages ---"
-            "$SDKMANAGER" --list 2>/dev/null | grep -E "^\s+(ndk;28|platforms;android-37)" | sort -u | head -20
-            echo "--- already installed ---"
-            "$SDKMANAGER" --list_installed 2>/dev/null | grep -E "ndk;|platforms;android-3" || true
-          } >> "$LOG_FILE" 2>&1
-          tail -30 "$LOG_FILE"
+            df -h / /tmp | head -5
+            free -m | head -3
+            echo "--- installed ndk ---"
+            ls "${ANDROID_HOME}/ndk" 2>/dev/null || echo none
+            echo "--- installed platforms ---"
+            ls "${ANDROID_HOME}/platforms" 2>/dev/null || echo none
+          } | tee -a "$LOG_FILE"
 
-          echo "licenses..." >> "$LOG_FILE"
-          "$SDKMANAGER" --licenses < /dev/null >> "$LOG_FILE" 2>&1 || true
-
-          echo "installing ndk;${NDK_VERSION}" | tee -a "$LOG_FILE"
-          if ! "$SDKMANAGER" "ndk;${NDK_VERSION}" >> "$LOG_FILE" 2>&1; then
-            echo "NDK install reported an error, continuing to verification" | tee -a "$LOG_FILE"
-          fi
-          echo "installing platforms;android-${COMPILE_SDK}.${COMPILE_SDK_MINOR}" | tee -a "$LOG_FILE"
-          "$SDKMANAGER" "platforms;android-${COMPILE_SDK}.${COMPILE_SDK_MINOR}" >> "$LOG_FILE" 2>&1 || \
-            "$SDKMANAGER" "platforms;android-${COMPILE_SDK}.0" >> "$LOG_FILE" 2>&1 || true
-          tail -40 "$LOG_FILE"
-
-          ls "${ANDROID_HOME}/ndk" | tee -a "$LOG_FILE"
-          if [ -d "${ANDROID_HOME}/ndk/${NDK_VERSION}" ]; then
-            echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/${NDK_VERSION}" >> "$GITHUB_ENV"
-            echo "ANDROID_NDK_ROOT=$ANDROID_HOME/ndk/${NDK_VERSION}" >> "$GITHUB_ENV"
-            echo "NDK OK" | tee -a "$LOG_FILE"
+          # The runner image ships NDKs. Reuse the closest available one instead of
+          # downloading a multi-gigabyte archive on every run.
+          PREFERRED="${NDK_VERSION}"
+          NDK_DIR=""
+          if [ -d "${ANDROID_HOME}/ndk/${PREFERRED}" ]; then
+            NDK_DIR="${ANDROID_HOME}/ndk/${PREFERRED}"
           else
-            echo "FATAL: NDK ${NDK_VERSION} not installed" | tee -a "$LOG_FILE"
+            NDK_DIR="$(ls -d "${ANDROID_HOME}"/ndk/* 2>/dev/null | sort -V | tail -1)"
+          fi
+          if [ -z "${NDK_DIR}" ] || [ ! -d "${NDK_DIR}" ]; then
+            echo "FATAL: no Android NDK available" | tee -a "$LOG_FILE"
             exit 1
           fi
+          echo "using NDK: ${NDK_DIR}" | tee -a "$LOG_FILE"
+          echo "ANDROID_NDK_HOME=${NDK_DIR}" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_ROOT=${NDK_DIR}" >> "$GITHUB_ENV"
+          ls "${NDK_DIR}/toolchains/llvm/prebuilt" | tee -a "$LOG_FILE"
 
       - name: Cache Go modules and build cache
         if: steps.aar-cache.outputs.cache-hit != 'true'

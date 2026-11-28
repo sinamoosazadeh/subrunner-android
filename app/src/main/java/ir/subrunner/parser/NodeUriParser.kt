@@ -151,22 +151,7 @@ object NodeUriParser {
     }
 
     /** Common final validation, host/IP safety classification and warning collection. */
-    private fun finish(node: Node): ParseOutcome {
-        val host = HostValidator.normalize(node.host) ?: fail(ReasonCode.INVALID_HOST, "unparsable host")
-        HostValidator.reasonFor(HostValidator.classify(host))?.let { fail(it, host) }
-        if (node.port !in 1..65535) fail(ReasonCode.INVALID_PORT)
-        val warnings = mutableListOf<ReasonCode>()
-        if (node.insecure) warnings += ReasonCode.WARN_INSECURE_TLS
-        if (node.certificatePinSha256 != null) warnings += ReasonCode.WARN_CERTIFICATE_PIN
-        if (node.protocol.isQuic) warnings += ReasonCode.WARN_UDP_UNPROBED
-        val cleanNode = node.copy(
-            host = host,
-            remark = Sanitized.remark(node.remark),
-            sni = node.sni?.let { Sanitized.text(it, 253).lowercase() }?.takeIf { it.isNotBlank() },
-            hostHeader = node.hostHeader?.let { Sanitized.text(it, 253) }?.takeIf { it.isNotBlank() },
-        )
-        return ParseOutcome.Accepted(cleanNode, warnings.distinct())
-    }
+    private fun finish(node: Node): ParseOutcome = NodeSanity.check(node)
 
     // ------------------------------------------------------------------ vless
 

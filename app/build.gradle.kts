@@ -28,7 +28,7 @@ android {
     namespace = "ir.subrunner"
     compileSdk = compileSdkValue
     compileSdkMinor = prop("subrunner.compileSdkMinor", "1").toInt()
-    ndkVersion = "28.0.13004108"
+    // No C/C++ sources live in the app module; the native engine arrives prebuilt as an AAR.
 
     defaultConfig {
         applicationId = "ir.subrunner.app"
