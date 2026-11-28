@@ -41,7 +41,7 @@ class AppContainer(private val context: Context) {
 
     val database: AppDatabase by lazy { AppDatabase.build(context) }
     val settings: SettingsRepository by lazy { SettingsRepository(context) }
-    val redactor: Redactor by lazy { Redactor() }
+    val redactor: Redactor = Redactor
     val secretStore: SecretStore by lazy { SecretStore() }
     val httpFetcher: HttpFetcher by lazy { HttpFetcher() }
     val catalog: CatalogFile by lazy { Catalog.load(context) }

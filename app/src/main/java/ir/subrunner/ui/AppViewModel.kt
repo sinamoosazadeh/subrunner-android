@@ -24,9 +24,8 @@ import ir.subrunner.domain.ReasonCode
 import ir.subrunner.engine.DnsServerType
 import ir.subrunner.engine.Ipv6Policy
 import ir.subrunner.health.Diagnosis
+import ir.subrunner.health.DiagnosisInput
 import ir.subrunner.health.DiagnosisItem
-import ir.subrunner.health.Diagnosis
-import ir.subrunner.health.DiagnosisItemInput
 import ir.subrunner.health.HealthReport
 import ir.subrunner.network.UrlPolicy
 import ir.subrunner.vpn.VpnPhase
@@ -141,6 +140,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
                             importPerSource = importPerSource + event.stat
                         }
                         is ImportEvent.Started -> Unit
+                        is ImportEvent.SourceStarted -> Unit
                         is ImportEvent.Finished -> {
                             importCounters = event.counters
                             importPerSource = event.counters.perSource
