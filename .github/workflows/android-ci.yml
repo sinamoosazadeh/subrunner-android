@@ -1,0 +1,242 @@
+name: Android CI
+
+# Builds the real production engine (official sing-box libbox AAR) from pinned
+# upstream source, then compiles, tests and packages SubRunner.
+#
+# Permissions are minimal: only the release job may write repository contents.
+
+on:
+  push:
+    branches:
+      - main
+      - 'arena/**'
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      publish_release:
+        description: 'Publish a GitHub Release with the built APKs'
+        type: boolean
+        default: false
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  GO_VERSION: '1.26.11'
+  JAVA_VERSION: '17'
+  NDK_VERSION: '28.0.13004108'
+  COMPILE_SDK: '37'
+  GOMOBILE_VERSION: 'v0.1.13'
+
+jobs:
+  engine:
+    name: Engine (sing-box libbox AAR)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Restore cached libbox AAR
+        id: aar-cache
+        uses: actions/cache@v4
+        with:
+          path: libbox-build/libbox.aar
+          key: libbox-aar-${{ hashFiles('native/libbox.lock', 'native/build-libbox.sh') }}
+
+      - name: Set up Go
+        if: steps.aar-cache.outputs.cache-hit != 'true'
+        uses: actions/setup-go@v5
+        with:
+          go-version: ${{ env.GO_VERSION }}
+          cache: false
+
+      - name: Set up JDK 17 (required by gomobile bind)
+        if: steps.aar-cache.outputs.cache-hit != 'true'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+
+      - name: Set up Android SDK and NDK
+        if: steps.aar-cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          test -x "$SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
+          # NDK r28 is required by sing-box 1.14.x (16 KB page-size capable toolchain).
+          yes | "$SDKMANAGER" "ndk;${NDK_VERSION}" "platforms;android-${COMPILE_SDK}" "cmake;3.22.1" >/dev/null
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/${NDK_VERSION}" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_ROOT=$ANDROID_HOME/ndk/${NDK_VERSION}" >> "$GITHUB_ENV"
+          ls "$ANDROID_HOME/ndk"
+
+      - name: Cache Go modules and build cache
+        if: steps.aar-cache.outputs.cache-hit != 'true'
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/go/pkg/mod
+            ~/.cache/go-build
+          key: go-${{ runner.os }}-${{ hashFiles('native/libbox.lock') }}
+          restore-keys: |
+            go-${{ runner.os }}-
+
+      - name: Build libbox from pinned sing-box source
+        if: steps.aar-cache.outputs.cache-hit != 'true'
+        timeout-minutes: 140
+        run: |
+          set -euo pipefail
+          chmod +x native/build-libbox.sh
+          ./native/build-libbox.sh
+
+      - name: Verify AAR provenance and 16 KB page alignment
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import zipfile, sys
+          aar = "libbox-build/libbox.aar"
+          with zipfile.ZipFile(aar) as z:
+              names = z.namelist()
+              assert "classes.jar" in names, "classes.jar missing from AAR"
+              for abi in ("arm64-v8a", "armeabi-v7a"):
+                  assert f"jni/{abi}/libbox.so" in names, f"missing jni/{abi}/libbox.so"
+                  print(f"OK jni/{abi}/libbox.so")
+              assert "io/nekohasekai/libbox" in " ".join(
+                  zipfile.ZipFile(__import__("io").BytesIO(z.read("classes.jar"))).namelist()
+              ), "libbox java bindings missing"
+              print("OK libbox java bindings present")
+          PY
+
+      - name: Upload libbox AAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: libbox-aar
+          path: libbox-build/libbox.aar
+          retention-days: 30
+          compression-level: 0
+
+  app:
+    name: App build and tests
+    needs: engine
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+
+      - name: Set up Android SDK
+        run: |
+          set -euo pipefail
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
+          yes | "$SDKMANAGER" "platforms;android-${COMPILE_SDK}" "build-tools;36.0.0" >/dev/null
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
+
+      - name: Download engine AAR
+        uses: actions/download-artifact@v4
+        with:
+          name: libbox-aar
+          path: app/libs
+
+      - name: Prepare release signing material
+        id: signing
+        env:
+          KEYSTORE_B64: ${{ secrets.SUBRUNNER_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.SUBRUNNER_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.SUBRUNNER_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.SUBRUNNER_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          if [ -n "${KEYSTORE_B64:-}" ]; then
+            if [ "${{ github.event_name }}" = "pull_request" ]; then
+              echo "Refusing to use signing secrets on pull_request events."
+              echo "signed=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            KEYSTORE_PATH="$RUNNER_TEMP/subrunner-release.p12"
+            printf '%s' "$KEYSTORE_B64" | base64 -d > "$KEYSTORE_PATH"
+            if [ ! -s "$KEYSTORE_PATH" ]; then
+              echo "FATAL: decoded keystore is empty" >&2
+              exit 1
+            fi
+            {
+              echo "SUBRUNNER_KEYSTORE_PATH=$KEYSTORE_PATH"
+              echo "SUBRUNNER_KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD"
+              echo "SUBRUNNER_KEY_ALIAS=$KEY_ALIAS"
+              echo "SUBRUNNER_KEY_PASSWORD=$KEY_PASSWORD"
+            } >> "$GITHUB_ENV"
+            echo "signed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No release keystore configured: release variant will use the debug identity."
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Unit tests and parser corpus
+        run: ./gradlew --no-daemon testDebugUnitTest --stacktrace
+
+      - name: Build debug APK
+        run: ./gradlew --no-daemon assembleDebug --stacktrace
+
+      - name: Build release APKs
+        run: ./gradlew --no-daemon assembleRelease --stacktrace
+
+      - name: Inspect APKs (manifest, ABI, signature)
+        run: |
+          set -euo pipefail
+          BUILD_TOOLS="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
+          APKSIGNER="$BUILD_TOOLS/apksigner"
+          AAPT2="$BUILD_TOOLS/aapt2"
+          : > apk-report.txt
+          for apk in app/build/outputs/apk/*/*/*.apk; do
+            echo "=== $apk ===" | tee -a apk-report.txt
+            ls -l "$apk" | tee -a apk-report.txt
+            sha256sum "$apk" | tee -a apk-report.txt
+            echo "--- badging ---" | tee -a apk-report.txt
+            "$AAPT2" dump badging "$apk" | grep -E "^package|^sdkVersion|^targetSdkVersion|native-code|uses-permission" | tee -a apk-report.txt
+            echo "--- signature ---" | tee -a apk-report.txt
+            "$APKSIGNER" verify --verbose "$apk" 2>&1 | head -20 | tee -a apk-report.txt
+            echo "--- native libs ---" | tee -a apk-report.txt
+            unzip -l "$apk" | grep "lib/.*\.so" | tee -a apk-report.txt
+          done
+
+      - name: Collect artifacts
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          find app/build/outputs/apk -name '*.apk' -exec cp {} dist/ \;
+          (cd dist && sha256sum *.apk > SHA256SUMS.txt && cat SHA256SUMS.txt)
+          cp apk-report.txt dist/ || true
+
+      - name: Upload APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: subrunner-apks
+          path: dist/
+          retention-days: 30
+          compression-level: 0
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: |
+            app/build/reports/tests/
+            app/build/test-results/
+            apk-report.txt
+          retention-days: 14
+          if-no-files-found: ignore

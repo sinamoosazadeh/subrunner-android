@@ -1,0 +1,28 @@
+# Gradle / build output
+.gradle/
+build/
+app/build/
+*.iml
+local.properties
+.idea/
+.kotlin/
+captures/
+.cxx/
+
+# Native build products (produced by CI, never committed)
+libbox-build/
+app/libs/*.aar
+app/*.jks
+app/*.keystore
+*.aidl.bak
+
+# Signing material must never be committed
+*.keystore
+*.jks
+*.p12
+keystore.properties
+
+# Test / tooling output
+*/build/
+out/
+docs/artifacts/
