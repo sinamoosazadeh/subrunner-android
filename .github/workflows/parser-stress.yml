@@ -1,0 +1,67 @@
+name: Parser stress
+
+# Large-scale parser campaign: feeds the URI/Clash/JSON parsers with a synthetic corpus of
+# several hundred thousand hostile inputs and asserts that no input throws, that every input is
+# classified with a stable reason code, and that parsing the same input twice is byte-identical.
+#
+# This job needs no native engine and no signing material.
+
+on:
+  push:
+    branches: [main, 'arena/**']
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      cases:
+        description: 'Number of synthetic cases per parser'
+        type: string
+        default: '250000'
+
+permissions:
+  contents: read
+
+jobs:
+  stress:
+    name: Parser stress (${{ github.event.inputs.cases || '250000' }} cases)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Generate corpus
+        env:
+          CASES: ${{ github.event.inputs.cases || '250000' }}
+        run: |
+          python3 scripts/generate_parser_corpus.py \
+            --cases "$CASES" \
+            --out app/build/parser-corpus
+
+      - name: Run parser campaign
+        env:
+          CASES: ${{ github.event.inputs.cases || '250000' }}
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon --console=plain :app:testDebugUnitTest \
+            --tests 'ir.subrunner.ParserStressTest' \
+            -Dsubrunner.stress.cases="$CASES" \
+            -Dsubrunner.stress.corpus=app/build/parser-corpus \
+            2>&1 | tee parser-stress.log
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: parser-stress-report
+          path: |
+            parser-stress.log
+            app/build/reports/tests/testDebugUnitTest
+          retention-days: 14
+          if-no-files-found: ignore

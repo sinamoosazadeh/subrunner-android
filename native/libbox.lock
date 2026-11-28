@@ -8,6 +8,9 @@ GOMOBILE_VERSION=v0.1.13
 NDK_VERSION=28.0.13004108
 ANDROID_API=24
 JAVA_VERSION=17
-# Official tags from sing-box cmd/internal/build_libbox (android main variant).
-BUILD_TAGS=with_gvisor,with_quic,with_wireguard,with_utls,with_naive_outbound,with_clash_api,with_usbip,with_openvpn,with_openconnect,badlinkname,tfogo_checklinkname0,with_tailscale,ts_omit_logtail,ts_omit_ssh,ts_omit_drive,ts_omit_taildrop,ts_omit_webclient,ts_omit_doctor,ts_omit_capture,ts_omit_kube,ts_omit_aws,ts_omit_synology,ts_omit_bird
+# Official tags from sing-box cmd/internal/build_libbox (android main variant), minus
+# with_naive_outbound: NaiveProxy is rejected by SubRunner at parse time (UNSUPPORTED_NAIVE),
+# and that tag is the only thing that links the prebuilt C++ cronet blob (libcronet.a), which
+# needs a newer llvm/lld than the preinstalled NDK r27 ships.
+BUILD_TAGS=with_gvisor,with_quic,with_wireguard,with_utls,with_clash_api,with_usbip,with_openvpn,with_openconnect,badlinkname,tfogo_checklinkname0,with_tailscale,ts_omit_logtail,ts_omit_ssh,ts_omit_drive,ts_omit_taildrop,ts_omit_webclient,ts_omit_doctor,ts_omit_capture,ts_omit_kube,ts_omit_aws,ts_omit_synology,ts_omit_bird
 LDFLAGS=-X github.com/sagernet/sing-box/constant.Version=v1.14.6 -X runtime.godebugDefault=multipathtcp=0,tlssha1=1,tlsunsafeekm=1 -s -w -buildid= -checklinkname=0

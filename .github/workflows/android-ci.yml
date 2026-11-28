@@ -91,9 +91,15 @@ jobs:
           if [ -d "${ANDROID_HOME}/ndk/${PREFERRED}" ]; then
             NDK_DIR="${ANDROID_HOME}/ndk/${PREFERRED}"
           else
-            # Prefer the newest NDK that is not r30+ (gomobile/Go is validated against r27-r28).
-            NDK_DIR="$(ls -d "${ANDROID_HOME}"/ndk/* 2>/dev/null | grep -v -E '/ndk/(30|31|32)\.' | sort -V | head -1)"
-            [ -n "${NDK_DIR}" ] || NDK_DIR="$(ls -d "${ANDROID_HOME}"/ndk/* 2>/dev/null | sort -V | head -1)"
+            # Deterministic preference order: r28 (upstream pin) -> r29 -> newest available.
+            NDK_DIR=""
+            for candidate in 28.0.13004108 29.0.14206865; do
+              if [ -d "${ANDROID_HOME}/ndk/${candidate}" ]; then
+                NDK_DIR="${ANDROID_HOME}/ndk/${candidate}"
+                break
+              fi
+            done
+            [ -n "${NDK_DIR}" ] || NDK_DIR="$(ls -d "${ANDROID_HOME}"/ndk/* 2>/dev/null | sort -V | tail -1)"
           fi
           if [ -z "${NDK_DIR}" ] || [ ! -d "${NDK_DIR}" ]; then
             echo "FATAL: no Android NDK available" | tee -a "$LOG_FILE"

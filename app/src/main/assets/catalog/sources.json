@@ -1,49 +1,328 @@
 {
-  "version": 1,
+  "version": 2,
   "snapshotDate": "2026-11-28",
-  "note": "Catalog metadata only. No proxy credentials are bundled with SubRunner.",
+  "note": "Catalog metadata only. Every URL below was resolved through the GitHub contents API on 2026-11-28 (repo exists, path exists, default branch recorded). No proxy credentials are bundled with SubRunner.",
   "sources": [
-    {"id":"mehdirzfx-readme","name":"mehdirzfx v2ray-sub (meta)","url":"https://raw.githubusercontent.com/mehdirzfx/v2ray-sub/main/README.md","kind":"META_MARKDOWN","tier":"META","region":"GLOBAL","family":"mehdirzfx","default":true},
-    {"id":"delta-all","name":"Delta-Kronecker aggregate","url":"https://raw.githubusercontent.com/Delta-Kronecker/V2ray-Config/refs/heads/main/config/all_configs.txt","kind":"URI_LIST","tier":"S","region":"GLOBAL","family":"delta","default":true},
-    {"id":"openray-all","name":"OpenRay validated","url":"https://raw.githubusercontent.com/sakha1370/OpenRay/refs/heads/main/output/all_valid_proxies.txt","kind":"URI_LIST","tier":"S","region":"GLOBAL","family":"openray","default":true},
-    {"id":"configforge-all","name":"ConfigForge aggregate","url":"https://raw.githubusercontent.com/ShatakVPN/ConfigForge-V2Ray/main/configs/all.txt","kind":"URI_LIST","tier":"S","region":"GLOBAL","family":"configforge","default":true},
-    {"id":"radikal-top100","name":"0xRadikal top100","url":"https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/top100.txt","kind":"URI_LIST","tier":"S","region":"GLOBAL","family":"radikal","default":true},
-    {"id":"barry-far-all","name":"barry-far aggregate","url":"https://raw.githubusercontent.com/barry-far/V2ray-config/main/All_Configs_Sub.txt","kind":"URI_LIST","tier":"A","region":"GLOBAL","family":"barry-far","default":true},
-    {"id":"epodonios-all","name":"Epodonios aggregate","url":"https://raw.githubusercontent.com/Epodonios/v2ray-configs/main/All_Configs_Sub.txt","kind":"URI_LIST","tier":"A","region":"GLOBAL","family":"epodonios","default":true},
-    {"id":"ebrasha-all","name":"ebrasha all types","url":"https://raw.githubusercontent.com/ebrasha/free-v2ray-public-list/refs/heads/main/V2Ray-Config-By-EbraSha-All-Type.txt","kind":"URI_LIST","tier":"A","region":"GLOBAL","family":"ebrasha","default":true},
-    {"id":"matin-all","name":"MatinGhanbari all","url":"https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/all_sub.txt","kind":"URI_LIST","tier":"A","region":"GLOBAL","family":"matin","default":true},
-    {"id":"roosterkid-raw","name":"roosterkid raw","url":"https://raw.githubusercontent.com/roosterkid/openproxylist/main/V2RAY_RAW.txt","kind":"URI_LIST","tier":"A","region":"GLOBAL","family":"roosterkid","default":true},
-    {"id":"morpheus-reality","name":"morpheus reality bundle","url":"https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/reality.txt","kind":"URI_LIST","tier":"A","region":"GLOBAL","family":"morpheus","default":true},
-    {"id":"morpheus-hy2","name":"morpheus hysteria2 bundle","url":"https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/hysteria2.txt","kind":"URI_LIST","tier":"A","region":"GLOBAL","family":"morpheus","default":true},
-    {"id":"solispirit-all","name":"SoliSpirit all","url":"https://raw.githubusercontent.com/SoliSpirit/v2ray-configs/refs/heads/main/all_configs.txt","kind":"URI_LIST","tier":"A","region":"GLOBAL","family":"solispirit","default":true},
-    {"id":"miladtahanian","name":"miladtahanian dumper","url":"https://raw.githubusercontent.com/miladtahanian/V2RayCFGDumper/main/config.txt","kind":"URI_LIST","tier":"A","region":"GLOBAL","family":"miladtahanian","default":true},
-    {"id":"hans-thomas","name":"hans-thomas servers","url":"https://raw.githubusercontent.com/hans-thomas/v2ray-subscription/refs/heads/master/servers.txt","kind":"URI_LIST","tier":"A","region":"GLOBAL","family":"hans-thomas","default":true},
-    {"id":"mahdi0024","name":"Mahdi0024 collector","url":"https://raw.githubusercontent.com/Mahdi0024/ProxyCollector/master/sub/proxies.txt","kind":"URI_LIST","tier":"A","region":"GLOBAL","family":"mahdi0024","default":true},
-    {"id":"psg-mix","name":"PSG mix (base64)","url":"https://raw.githubusercontent.com/itsyebekhe/PSG/main/subscriptions/xray/base64/mix","kind":"B64_LIST","tier":"A","region":"GLOBAL","family":"psg","default":true},
-
-    {"id":"portbased-vless","name":"port-based vless","url":"https://raw.githubusercontent.com/hamedcode/port-based-v2ray-configs/main/sub/vless.txt","kind":"URI_LIST","tier":"DERIVED","region":"GLOBAL","family":"portbased","default":false},
-    {"id":"portbased-vmess","name":"port-based vmess","url":"https://raw.githubusercontent.com/hamedcode/port-based-v2ray-configs/main/sub/vmess.txt","kind":"URI_LIST","tier":"DERIVED","region":"GLOBAL","family":"portbased","default":false},
-    {"id":"portbased-trojan","name":"port-based trojan","url":"https://raw.githubusercontent.com/hamedcode/port-based-v2ray-configs/main/sub/trojan.txt","kind":"URI_LIST","tier":"DERIVED","region":"GLOBAL","family":"portbased","default":false},
-    {"id":"portbased-ss","name":"port-based ss","url":"https://raw.githubusercontent.com/hamedcode/port-based-v2ray-configs/main/sub/ss.txt","kind":"URI_LIST","tier":"DERIVED","region":"GLOBAL","family":"portbased","default":false},
-
-    {"id":"configforge-ir","name":"ConfigForge IR","url":"https://raw.githubusercontent.com/ShatakVPN/ConfigForge-V2Ray/main/configs/ir/all.txt","kind":"URI_LIST","tier":"B","region":"IR","family":"configforge","default":false},
-    {"id":"openray-iran-top100","name":"OpenRay Iran top100","url":"https://raw.githubusercontent.com/sakha1370/OpenRay/refs/heads/main/output_iran/iran_top100_checked.txt","kind":"URI_LIST","tier":"B","region":"IR","family":"openray","default":false},
-    {"id":"mahsa-mci-sub2","name":"MahsaFreeConfig MCI 2","url":"https://raw.githubusercontent.com/mahsanet/MahsaFreeConfig/refs/heads/main/mci/sub_2.txt","kind":"URI_LIST","tier":"B","region":"IR","family":"mahsa","default":false},
-    {"id":"mahsa-mci-sub3","name":"MahsaFreeConfig MCI 3","url":"https://raw.githubusercontent.com/mahsanet/MahsaFreeConfig/refs/heads/main/mci/sub_3.txt","kind":"URI_LIST","tier":"B","region":"IR","family":"mahsa","default":false},
-    {"id":"mahsa-mci-sub4","name":"MahsaFreeConfig MCI 4","url":"https://raw.githubusercontent.com/mahsanet/MahsaFreeConfig/refs/heads/main/mci/sub_4.txt","kind":"URI_LIST","tier":"B","region":"IR","family":"mahsa","default":false},
-    {"id":"mixed-iran","name":"youfoundamin mixed iran","url":"https://raw.githubusercontent.com/youfoundamin/V2rayCollector/main/mixed_iran.txt","kind":"URI_LIST","tier":"B","region":"IR","family":"youfoundamin","default":false},
-
-    {"id":"igareck-black-mobile","name":"igareck black mobile","url":"https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/BLACK_VLESS_RUS_mobile.txt","kind":"URI_LIST","tier":"B","region":"RU","family":"igareck","default":false},
-    {"id":"igareck-white-mobile","name":"igareck white mobile","url":"https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/Vless-Reality-White-Lists-Rus-Mobile.txt","kind":"URI_LIST","tier":"B","region":"RU","family":"igareck","default":false},
-    {"id":"igareck-white-cidr-checked","name":"igareck white CIDR","url":"https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/WHITE-CIDR-RU-checked.txt","kind":"URI_LIST","tier":"B","region":"RU","family":"igareck","default":false},
-
-    {"id":"nomorewalls","name":"NoMoreWalls","url":"https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.txt","kind":"URI_LIST","tier":"B","region":"CN","family":"nomorewalls","default":false},
-    {"id":"proxy-pool","name":"proxy-pool","url":"https://raw.githubusercontent.com/yy1588133/proxy-pool/main/v2ray.txt","kind":"URI_LIST","tier":"B","region":"CN","family":"proxypool","default":false},
-    {"id":"haiwanai","name":"haiwanai","url":"https://raw.githubusercontent.com/haiwanai/free-nodes/main/sub.txt","kind":"URI_LIST","tier":"B","region":"CN","family":"haiwanai","default":false}
+    {
+      "id": "mehdirzfx-readme",
+      "name": "mehdirzfx meta index",
+      "url": "https://raw.githubusercontent.com/mehdirzfx/v2ray-sub/main/README.md",
+      "kind": "META_MARKDOWN",
+      "tier": "META",
+      "region": "GLOBAL",
+      "family": "mehdirzfx",
+      "default": true
+    },
+    {
+      "id": "leon406-subs",
+      "name": "Leon406 subscription index",
+      "url": "https://raw.githubusercontent.com/Leon406/SubCrawler/main/sub/subs.txt",
+      "kind": "META_MARKDOWN",
+      "tier": "META",
+      "region": "GLOBAL",
+      "family": "leon406",
+      "default": true
+    },
+    {
+      "id": "openray-all",
+      "name": "OpenRay validated aggregate",
+      "url": "https://raw.githubusercontent.com/sakha1370/OpenRay/main/output/all_valid_proxies.txt",
+      "kind": "URI_LIST",
+      "tier": "S",
+      "region": "GLOBAL",
+      "family": "openray",
+      "default": true
+    },
+    {
+      "id": "configforge-all",
+      "name": "ConfigForge aggregate",
+      "url": "https://raw.githubusercontent.com/ShatakVPN/ConfigForge-V2Ray/main/configs/all.txt",
+      "kind": "URI_LIST",
+      "tier": "S",
+      "region": "GLOBAL",
+      "family": "configforge",
+      "default": true
+    },
+    {
+      "id": "radikal-top100",
+      "name": "0xRadikal top 100",
+      "url": "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/top100.txt",
+      "kind": "URI_LIST",
+      "tier": "S",
+      "region": "GLOBAL",
+      "family": "radikal",
+      "default": true
+    },
+    {
+      "id": "barry-far-all",
+      "name": "barry-far aggregate",
+      "url": "https://raw.githubusercontent.com/barry-far/V2ray-config/main/All_Configs_Sub.txt",
+      "kind": "URI_LIST",
+      "tier": "S",
+      "region": "GLOBAL",
+      "family": "barry-far",
+      "default": true
+    },
+    {
+      "id": "matin-all",
+      "name": "MatinGhanbari aggregate",
+      "url": "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/all_sub.txt",
+      "kind": "URI_LIST",
+      "tier": "S",
+      "region": "GLOBAL",
+      "family": "matin",
+      "default": true
+    },
+    {
+      "id": "solispirit-all",
+      "name": "SoliSpirit aggregate",
+      "url": "https://raw.githubusercontent.com/SoliSpirit/v2ray-configs/main/all_configs.txt",
+      "kind": "URI_LIST",
+      "tier": "S",
+      "region": "GLOBAL",
+      "family": "solispirit",
+      "default": true
+    },
+    {
+      "id": "roosterkid-raw",
+      "name": "roosterkid raw list",
+      "url": "https://raw.githubusercontent.com/roosterkid/openproxylist/main/V2RAY_RAW.txt",
+      "kind": "URI_LIST",
+      "tier": "A",
+      "region": "GLOBAL",
+      "family": "roosterkid",
+      "default": true
+    },
+    {
+      "id": "morpheus-reality",
+      "name": "morpheus REALITY bundle",
+      "url": "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/reality.txt",
+      "kind": "URI_LIST",
+      "tier": "A",
+      "region": "GLOBAL",
+      "family": "morpheus",
+      "default": true
+    },
+    {
+      "id": "morpheus-hy2",
+      "name": "morpheus Hysteria2 bundle",
+      "url": "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/hysteria2.txt",
+      "kind": "URI_LIST",
+      "tier": "A",
+      "region": "GLOBAL",
+      "family": "morpheus",
+      "default": true
+    },
+    {
+      "id": "miladtahanian",
+      "name": "miladtahanian dumper",
+      "url": "https://raw.githubusercontent.com/miladtahanian/V2RayCFGDumper/main/sub.txt",
+      "kind": "URI_LIST",
+      "tier": "A",
+      "region": "GLOBAL",
+      "family": "miladtahanian",
+      "default": true
+    },
+    {
+      "id": "hans-thomas",
+      "name": "hans-thomas server list",
+      "url": "https://raw.githubusercontent.com/hans-thomas/v2ray-subscription/master/servers.txt",
+      "kind": "URI_LIST",
+      "tier": "A",
+      "region": "GLOBAL",
+      "family": "hans-thomas",
+      "default": true
+    },
+    {
+      "id": "mahdi0024",
+      "name": "Mahdi0024 collector",
+      "url": "https://raw.githubusercontent.com/Mahdi0024/ProxyCollector/master/sub/proxies.txt",
+      "kind": "URI_LIST",
+      "tier": "A",
+      "region": "GLOBAL",
+      "family": "mahdi0024",
+      "default": true
+    },
+    {
+      "id": "psg-xray-mix",
+      "name": "PSG xray mix",
+      "url": "https://raw.githubusercontent.com/itsyebekhe/PSG/main/subscriptions/xray/mix",
+      "kind": "URI_LIST",
+      "tier": "A",
+      "region": "GLOBAL",
+      "family": "psg",
+      "default": true
+    },
+    {
+      "id": "portbased-vless",
+      "name": "port-based VLESS",
+      "url": "https://raw.githubusercontent.com/hamedcode/port-based-v2ray-configs/main/sub/vless.txt",
+      "kind": "URI_LIST",
+      "tier": "DERIVED",
+      "region": "GLOBAL",
+      "family": "portbased",
+      "default": false
+    },
+    {
+      "id": "portbased-vmess",
+      "name": "port-based VMess",
+      "url": "https://raw.githubusercontent.com/hamedcode/port-based-v2ray-configs/main/sub/vmess.txt",
+      "kind": "URI_LIST",
+      "tier": "DERIVED",
+      "region": "GLOBAL",
+      "family": "portbased",
+      "default": false
+    },
+    {
+      "id": "portbased-trojan",
+      "name": "port-based Trojan",
+      "url": "https://raw.githubusercontent.com/hamedcode/port-based-v2ray-configs/main/sub/trojan.txt",
+      "kind": "URI_LIST",
+      "tier": "DERIVED",
+      "region": "GLOBAL",
+      "family": "portbased",
+      "default": false
+    },
+    {
+      "id": "portbased-ss",
+      "name": "port-based Shadowsocks",
+      "url": "https://raw.githubusercontent.com/hamedcode/port-based-v2ray-configs/main/sub/ss.txt",
+      "kind": "URI_LIST",
+      "tier": "DERIVED",
+      "region": "GLOBAL",
+      "family": "portbased",
+      "default": false
+    },
+    {
+      "id": "configforge-ir",
+      "name": "ConfigForge Iran",
+      "url": "https://raw.githubusercontent.com/ShatakVPN/ConfigForge-V2Ray/main/configs/ir/all.txt",
+      "kind": "URI_LIST",
+      "tier": "B",
+      "region": "IR",
+      "family": "configforge",
+      "default": false
+    },
+    {
+      "id": "openray-iran",
+      "name": "OpenRay Iran validated",
+      "url": "https://raw.githubusercontent.com/sakha1370/OpenRay/main/output/Iran_valid_proxies.txt",
+      "kind": "URI_LIST",
+      "tier": "B",
+      "region": "IR",
+      "family": "openray",
+      "default": false
+    },
+    {
+      "id": "mahsa-mci-sub2",
+      "name": "MahsaFreeConfig MCI 2",
+      "url": "https://raw.githubusercontent.com/mahsanet/MahsaFreeConfig/main/mci/sub_2.txt",
+      "kind": "URI_LIST",
+      "tier": "B",
+      "region": "IR",
+      "family": "mahsa",
+      "default": false
+    },
+    {
+      "id": "mahsa-mci-sub3",
+      "name": "MahsaFreeConfig MCI 3",
+      "url": "https://raw.githubusercontent.com/mahsanet/MahsaFreeConfig/main/mci/sub_3.txt",
+      "kind": "URI_LIST",
+      "tier": "B",
+      "region": "IR",
+      "family": "mahsa",
+      "default": false
+    },
+    {
+      "id": "mahsa-mci-sub4",
+      "name": "MahsaFreeConfig MCI 4",
+      "url": "https://raw.githubusercontent.com/mahsanet/MahsaFreeConfig/main/mci/sub_4.txt",
+      "kind": "URI_LIST",
+      "tier": "B",
+      "region": "IR",
+      "family": "mahsa",
+      "default": false
+    },
+    {
+      "id": "mixed-iran",
+      "name": "youfoundamin mixed Iran",
+      "url": "https://raw.githubusercontent.com/youfoundamin/V2rayCollector/main/mixed_iran.txt",
+      "kind": "URI_LIST",
+      "tier": "B",
+      "region": "IR",
+      "family": "youfoundamin",
+      "default": false
+    },
+    {
+      "id": "igareck-black-mobile",
+      "name": "igareck BLACK VLESS mobile",
+      "url": "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/BLACK_VLESS_RUS_mobile.txt",
+      "kind": "URI_LIST",
+      "tier": "B",
+      "region": "RU",
+      "family": "igareck",
+      "default": false
+    },
+    {
+      "id": "igareck-white-mobile",
+      "name": "igareck white-lists mobile",
+      "url": "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/Export/v2rayN_PC/Vless-Reality-White-Lists-Rus-Mobile-v2rayN.txt",
+      "kind": "URI_LIST",
+      "tier": "B",
+      "region": "RU",
+      "family": "igareck",
+      "default": false
+    },
+    {
+      "id": "igareck-white-cidr",
+      "name": "igareck white CIDR (checked)",
+      "url": "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/Export/v2rayN_PC/WHITE-CIDR-RU-checked-v2rayN.txt",
+      "kind": "URI_LIST",
+      "tier": "B",
+      "region": "RU",
+      "family": "igareck",
+      "default": false
+    },
+    {
+      "id": "nomorewalls",
+      "name": "NoMoreWalls",
+      "url": "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.txt",
+      "kind": "URI_LIST",
+      "tier": "B",
+      "region": "CN",
+      "family": "nomorewalls",
+      "default": false
+    },
+    {
+      "id": "proxy-pool",
+      "name": "proxy-pool",
+      "url": "https://raw.githubusercontent.com/yy1588133/proxy-pool/main/v2ray.txt",
+      "kind": "URI_LIST",
+      "tier": "B",
+      "region": "CN",
+      "family": "proxypool",
+      "default": false
+    },
+    {
+      "id": "haiwanai",
+      "name": "haiwanai",
+      "url": "https://raw.githubusercontent.com/haiwanai/free-nodes/main/sub.txt",
+      "kind": "URI_LIST",
+      "tier": "B",
+      "region": "CN",
+      "family": "haiwanai",
+      "default": false
+    }
   ],
   "mirrors": {
-    "configforge-all": ["https://cdn.jsdelivr.net/gh/ShatakVPN/ConfigForge-V2Ray@main/configs/all.txt"],
-    "nomorewalls": ["https://cdn.jsdelivr.net/gh/peasoft/NoMoreWalls@master/list.txt"],
-    "mehdirzfx-readme": ["https://cdn.jsdelivr.net/gh/mehdirzfx/v2ray-sub@main/README.md"]
+    "configforge-all": [
+      "https://cdn.jsdelivr.net/gh/ShatakVPN/ConfigForge-V2Ray@main/configs/all.txt"
+    ],
+    "nomorewalls": [
+      "https://cdn.jsdelivr.net/gh/peasoft/NoMoreWalls@master/list.txt"
+    ],
+    "openray-all": [
+      "https://cdn.jsdelivr.net/gh/sakha1370/OpenRay@main/output/all_valid_proxies.txt"
+    ]
   }
 }
