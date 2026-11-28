@@ -119,12 +119,9 @@ class ImportPipeline(
             RunEntity(
                 type = "IMPORT",
                 startedAt = startedAt,
-                params = json.encodeToString(
-                    kotlinx.serialization.builtins.MapSerializer(
-                        kotlinx.serialization.builtins.serializer<String>(),
-                        kotlinx.serialization.builtins.serializer<String>(),
-                    ),
-                    mapOf("sources" to (sourceIds?.joinToString(",") ?: "all"), "region" to settings.region),
+                params = jsonMap(
+                    "sources" to (sourceIds?.joinToString(",") ?: "all"),
+                    "region" to settings.region,
                 ),
                 state = "RUNNING",
             ),
@@ -440,18 +437,13 @@ class ImportPipeline(
             runId,
             if (cancelled) "CANCELLED" else "DONE",
             System.currentTimeMillis(),
-            json.encodeToString(
-                kotlinx.serialization.builtins.MapSerializer(
-                    kotlinx.serialization.builtins.serializer<String>(),
-                    kotlinx.serialization.builtins.serializer<String>(),
-                ),
-                mapOf(
-                    "candidates" to candidatesTotal.toString(),
-                    "unique" to unique.toString(),
-                    "supported" to supported.toString(),
-                    "unsupported" to unsupported.toString(),
-                    "blocked" to blocked.toString(),
-                ),
+            jsonMap(
+                "candidates" to candidatesTotal.toString(),
+                "unique" to unique.toString(),
+                "supported" to supported.toString(),
+                "unsupported" to unsupported.toString(),
+                "blocked" to blocked.toString(),
+                "elapsedMs" to (System.currentTimeMillis() - startedAt).toString(),
             ),
         )
         emit(ImportEvent.Finished(finalCounters))
@@ -629,3 +621,8 @@ class ImportPipeline(
         private const val PROGRESS_INTERVAL_MS = 250L
     }
 }
+
+private fun jsonMap(vararg pairs: Pair<String, String>): String =
+    kotlinx.serialization.json.buildJsonObject {
+        pairs.forEach { (key, value) -> put(key, value) }
+    }.toString()

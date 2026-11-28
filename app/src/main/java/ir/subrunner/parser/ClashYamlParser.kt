@@ -138,7 +138,7 @@ object ClashYamlParser {
         }
 
         if (protocol == NodeProtocol.SHADOWSOCKS && str(proxy, "plugin") != null) {
-            return ParseOutcome.Rejected(ReasonCode.UNSUPPORTED_PLUGIN, str(proxy, "plugin"))
+            return ParseOutcome.Rejected(ReasonCode.UNSUPPORTED_PLUGIN, str(proxy, "plugin") ?: "")
         }
 
         val credential = when (protocol) {

@@ -505,5 +505,5 @@ class SubRunnerVpnService : VpnService(), CommandServerHandler {
     }
 }
 
-private fun io.nekohasekai.libbox.RoutePrefix.toIpPrefix(): io.nekohasekai.libbox.IpPrefix =
-    io.nekohasekai.libbox.IpPrefix(java.net.InetAddress.getByName(address()), prefix())
+private fun io.nekohasekai.libbox.RoutePrefix.toIpPrefix(): android.net.IpPrefix =
+    android.net.IpPrefix(java.net.InetAddress.getByName(address()), prefix())

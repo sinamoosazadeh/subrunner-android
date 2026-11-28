@@ -1,6 +1,5 @@
 package ir.subrunner.vpn
 
-import android.content.Context
 import io.nekohasekai.libbox.TunOptions
 import ir.subrunner.engine.AndroidPlatformInterface
 
@@ -11,12 +10,14 @@ import ir.subrunner.engine.AndroidPlatformInterface
  * routed back into the TUN device and the tunnel would loop.
  */
 class VpnTunPlatform(
-    context: Context,
+    private val service: android.net.VpnService,
     private val tunOpener: (TunOptions) -> Int,
-) : AndroidPlatformInterface(context) {
+) : AndroidPlatformInterface(service) {
 
     override fun autoDetectInterfaceControl(fd: Int) {
-        if (!android.net.VpnService.protect(fd)) {
+        // VpnService.protect is an instance method: without it the engine's own outbound sockets
+        // would be routed back into the TUN device.
+        if (!service.protect(fd)) {
             throw IllegalStateException("android: failed to protect socket")
         }
     }

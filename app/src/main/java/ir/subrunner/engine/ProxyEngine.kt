@@ -28,4 +28,7 @@ interface ProxyEngine {
 
     /** TUN inbound + candidate outbound, used by the VPN process only. */
     fun buildVpnConfig(node: Node, options: VpnConfigOptions): String
+
+    /** TUN inbound + ordered failover candidates (engine `urltest`), used by the VPN process. */
+    fun buildVpnConfig(nodes: List<Node>, options: VpnConfigOptions): String
 }

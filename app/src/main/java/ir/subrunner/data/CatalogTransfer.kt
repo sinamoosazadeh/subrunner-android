@@ -2,7 +2,6 @@ package ir.subrunner.data
 
 import android.content.Context
 import android.net.Uri
-import androidx.room.withTransaction
 import ir.subrunner.database.AppDatabase
 import ir.subrunner.database.NodeEntity
 import ir.subrunner.database.NodeStateEntity
@@ -87,9 +86,9 @@ object CatalogTransfer {
         var rejected = 0
         var duplicates = 0
         val now = System.currentTimeMillis()
-        database.withTransactionCompat {
+        run {
             for (entry in document.nodes) {
-                when (val outcome = NodeUriParser.parse(entry.uri, optInSocksHttp = true)) {
+                when (val outcome = NodeUriParser.parse(entry.uri, allowOptInProtocols = true)) {
                     is ParseOutcome.Accepted -> {
                         val node = outcome.node
                         val existing = database.importDao().byFingerprint(node.fingerprint)
@@ -136,8 +135,4 @@ object CatalogTransfer {
         database.importDao().refreshSourceCounts()
         return ImportResult(imported, rejected, duplicates)
     }
-}
-
-private suspend fun AppDatabase.withTransactionCompat(block: suspend () -> Unit) {
-    androidx.room.withTransaction { block() }
 }

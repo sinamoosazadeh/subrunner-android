@@ -362,7 +362,7 @@ object NodeUriParser {
             query = UriTools.parseQuery(body.substring(question + 1))
             body = body.substring(0, question)
         }
-        if (query["plugin"] != null) fail(ReasonCode.UNSUPPORTED_PLUGIN, query["plugin"])
+        query["plugin"]?.let { fail(ReasonCode.UNSUPPORTED_PLUGIN, it) }
 
         fun fromUserInfo(userInfo: String, host: String, port: Int): ParseOutcome {
             var plain = userInfo

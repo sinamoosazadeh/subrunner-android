@@ -25,6 +25,9 @@ class LibboxEngine : ProxyEngine {
     override fun buildVpnConfig(node: Node, options: VpnConfigOptions): String =
         ConfigBuilder.vpnConfig(node, options)
 
+    override fun buildVpnConfig(nodes: List<Node>, options: VpnConfigOptions): String =
+        ConfigBuilder.vpnConfig(nodes, options)
+
     private fun describe(e: Exception): String {
         val message = e.message ?: e.javaClass.simpleName
         return message.lineSequence().firstOrNull { it.isNotBlank() }?.trim() ?: "engine rejected config"

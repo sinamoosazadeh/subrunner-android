@@ -14,7 +14,7 @@ import ir.subrunner.security.Redactor
 /** Node catalog access used by every screen and by the tester orchestration. */
 class NodeRepository(private val database: AppDatabase) {
 
-    fun passedPage(
+    suspend fun passedPage(
         includeInsecure: Boolean,
         protocol: String,
         search: String,

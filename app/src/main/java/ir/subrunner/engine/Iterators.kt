@@ -25,6 +25,8 @@ class StringArray(private val items: List<String>) : StringIterator {
 class Int32Array(private val items: List<Int>) : Int32Iterator {
     private var index = 0
 
+    override fun len(): Int = items.size
+
     override fun hasNext(): Boolean = index < items.size
 
     override fun next(): Int = items[index++]

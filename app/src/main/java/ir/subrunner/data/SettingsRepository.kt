@@ -144,7 +144,7 @@ class SettingsRepository(private val context: Context) {
             prefs[Keys.batteryAsked] = updated.batteryAsked
             prefs[Keys.deviceClassDetected] = updated.deviceClassDetected
             prefs[Keys.lastHealthCheckAt] = updated.lastHealthCheckAt
-            prefs[Keys.lastUnexpectedDeath] = updated.lastUnexpectedDeathAt
+            prefs[Keys.lastUnexpectedDeath] = updated.lastUnexpectedServiceDeathAt
         }
     }
 

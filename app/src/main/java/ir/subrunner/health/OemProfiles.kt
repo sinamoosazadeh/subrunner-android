@@ -5,7 +5,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
 /**
- * OEM battery/autostart guidance shipped as data (`assets/profiles/*.json`) so profiles can be
+ * OEM battery/autostart guidance shipped as data (the `profiles` asset directory) so profiles can be
  * corrected without an app update. Nothing here executes vendor code or requests special access
  * silently: every step opens a public settings screen and is shown to the user first.
  */

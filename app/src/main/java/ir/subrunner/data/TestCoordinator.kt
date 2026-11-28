@@ -90,17 +90,11 @@ class TestCoordinator(
         val skipped = candidates.size - eligible.size
         val runId = runs.start(
             type = "TEST",
-            params = json.encodeToString(
-                kotlinx.serialization.builtins.MapSerializer(
-                    kotlinx.serialization.builtins.serializer<String>(),
-                    kotlinx.serialization.builtins.serializer<String>(),
-                ),
-                mapOf(
-                    "mode" to mode.name,
-                    "queued" to eligible.size.toString(),
-                    "skippedInsecure" to skipped.toString(),
-                    "network" to networkClass.name,
-                ),
+            params = jsonMap(
+                "mode" to mode.name,
+                "queued" to eligible.size.toString(),
+                "skippedInsecure" to skipped.toString(),
+                "network" to networkClass.name,
             ),
         )
         emit(TestEvent.Started(runId, eligible.size, mode))
@@ -221,13 +215,7 @@ class TestCoordinator(
             }
         } catch (e: CancellationException) {
             cancelled = true
-            runs.finish(runId, "CANCELLED", json.encodeToString(
-                kotlinx.serialization.builtins.MapSerializer(
-                    kotlinx.serialization.builtins.serializer<String>(),
-                    kotlinx.serialization.builtins.serializer<String>(),
-                ),
-                mapOf("tested" to tested.toString(), "passed" to passed.toString()),
-            ))
+            runs.finish(runId, "CANCELLED", jsonMap("tested" to tested.toString(), "passed" to passed.toString()))
             throw e
         }
 
@@ -246,18 +234,12 @@ class TestCoordinator(
         runs.finish(
             runId,
             if (cancelled) "CANCELLED" else "DONE",
-            json.encodeToString(
-                kotlinx.serialization.builtins.MapSerializer(
-                    kotlinx.serialization.builtins.serializer<String>(),
-                    kotlinx.serialization.builtins.serializer<String>(),
-                ),
-                mapOf(
-                    "tested" to tested.toString(),
-                    "passed" to passed.toString(),
-                    "confirmed" to confirmed.toString(),
-                    "engine" to engineVersion,
-                    "network" to networkClass.name,
-                ),
+            jsonMap(
+                "tested" to tested.toString(),
+                "passed" to passed.toString(),
+                "confirmed" to confirmed.toString(),
+                "engine" to engineVersion,
+                "network" to networkClass.name,
             ),
         )
         logs.append("INFO", "tester", "run $runId finished: passed=$passed confirmed=$confirmed")
@@ -289,3 +271,8 @@ class TestCoordinator(
         private const val BATCH = 200
     }
 }
+
+private fun jsonMap(vararg pairs: Pair<String, String>): String =
+    kotlinx.serialization.json.buildJsonObject {
+        pairs.forEach { (key, value) -> put(key, value) }
+    }.toString()

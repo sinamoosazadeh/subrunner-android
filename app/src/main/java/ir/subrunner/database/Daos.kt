@@ -319,8 +319,8 @@ interface ImportDao {
         newNodeState: NodeStateEntity,
     ): Pair<Long, Boolean> {
         val existing = byFingerprint(node.fingerprint)
-        val nodeId: Long
-        val isNew: Boolean
+        var nodeId: Long
+        var isNew = false
         if (existing == null) {
             nodeId = insert(node)
             if (nodeId <= 0L) {
@@ -328,7 +328,6 @@ interface ImportDao {
                 val raced = byFingerprint(node.fingerprint) ?: return -1L to false
                 touch(raced.id, now, node.displayName)
                 nodeId = raced.id
-                isNew = false
             } else {
                 insertState(newNodeState.copy(nodeId = nodeId))
                 isNew = true
@@ -336,7 +335,6 @@ interface ImportDao {
         } else {
             touch(existing.id, now, node.displayName)
             nodeId = existing.id
-            isNew = false
         }
         if (sourceId != null) {
             if (linkExists(sourceId, nodeId) == 0) {

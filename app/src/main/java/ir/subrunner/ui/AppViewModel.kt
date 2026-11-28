@@ -24,7 +24,9 @@ import ir.subrunner.domain.ReasonCode
 import ir.subrunner.engine.DnsServerType
 import ir.subrunner.engine.Ipv6Policy
 import ir.subrunner.health.Diagnosis
-import ir.subrunner.health.DiagnosisInput
+import ir.subrunner.health.DiagnosisItem
+import ir.subrunner.health.Diagnosis
+import ir.subrunner.health.DiagnosisItemInput
 import ir.subrunner.health.HealthReport
 import ir.subrunner.network.UrlPolicy
 import ir.subrunner.vpn.VpnPhase
@@ -95,7 +97,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
 
     var healthReport by mutableStateOf<HealthReport?>(null)
         private set
-    var diagnoses by mutableStateOf<List<Diagnosis>>(emptyList())
+    var diagnoses by mutableStateOf<List<DiagnosisItem>>(emptyList())
         private set
 
     var consentRequest by mutableStateOf<Intent?>(null)
@@ -131,7 +133,6 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
             try {
                 container.importPipeline.run(sourceIds).collect { event ->
                     when (event) {
-                        is ImportEvent.Started -> Unit
                         is ImportEvent.Progress -> {
                             importCounters = event.counters
                             importPerSource = event.counters.perSource
@@ -139,6 +140,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
                         is ImportEvent.SourceFinished -> {
                             importPerSource = importPerSource + event.stat
                         }
+                        is ImportEvent.Started -> Unit
                         is ImportEvent.Finished -> {
                             importCounters = event.counters
                             importPerSource = event.counters.perSource
@@ -174,7 +176,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             val decision = UrlPolicy.decide(url, settingsFlow.value.consentHosts)
             if (!decision.allowed) {
-                message = "rejected: ${decision.reason.name}"
+                message = "rejected: ${decision.reason?.name ?: "UNSUPPORTED"}"
                 return@launch
             }
             container.sourceRepository.addCustom(decision.canonicalUrl, decision.host)

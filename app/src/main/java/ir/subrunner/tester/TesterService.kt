@@ -65,7 +65,7 @@ class TesterService : Service() {
             json.decodeFromString(ListSerializer(Node.serializer()), nodesJson)
         } catch (e: Exception) {
             reply(msg.replyTo, Message.obtain(null, TesterProtocol.MSG_ERROR).apply {
-                data = Bundle().apply { putString(TesterProtocol.KEY_MESSAGE, "bad node payload") }
+                this.data = Bundle().apply { putString(TesterProtocol.KEY_MESSAGE, "bad node payload") }
             })
             return
         }

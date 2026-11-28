@@ -178,9 +178,11 @@ class ProbeRunner {
         }
     }
 
-    /** Bounded throughput sample; only used by the confirmation stage. */
+    /** Bounded throughput sample in kbit/s; only used by the confirmation stage. */
     fun download(port: Int, username: String, password: String, url: String, limitBytes: Int, timeoutMs: Int): Int {
         val result = probe(port, username, password, url, timeoutMs, limitBytes)
-        return if (result.ok) (result.bodyBytes * 8) / maxOf(result.totalMs, 1) * 1000 / 1000 else 0
+        if (!result.ok || result.totalMs <= 0) return 0
+        val bitsPerMs = (result.bodyBytes.toLong() * 8L) / result.totalMs
+        return bitsPerMs.toInt()
     }
 }
