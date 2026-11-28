@@ -14,7 +14,7 @@ fun prop(name: String, fallback: String): String =
 
 val appVersionCode: Int = prop("subrunner.versionCode", "1").toInt()
 val appVersionName: String = prop("subrunner.versionName", "1.0.0")
-val compileSdkValue: Int = prop("subrunner.compileSdk", "36").toInt()
+val compileSdkValue: Int = prop("subrunner.compileSdk", "37").toInt()
 val targetSdkValue: Int = prop("subrunner.targetSdk", "36").toInt()
 
 // Release signing is supplied by the environment (never committed).
@@ -27,6 +27,9 @@ val hasReleaseKey = !keystorePath.isNullOrBlank() && File(keystorePath).isFile()
 android {
     namespace = "ir.subrunner"
     compileSdk = compileSdkValue
+    // AndroidX 1.19+/lifecycle 2.11 require compiling against SDK 37; the platform packages are
+    // published with a minor version (37.0, 37.1, ...), so the minor travels with the API level.
+    compileSdkMinor = prop("subrunner.compileSdkMinor", "1").toInt()
     // No C/C++ sources live in the app module; the native engine arrives prebuilt as an AAR.
 
     defaultConfig {

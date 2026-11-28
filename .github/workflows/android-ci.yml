@@ -31,7 +31,8 @@ env:
   GO_VERSION: '1.26.11'
   JAVA_VERSION: '17'
   NDK_VERSION: '28.0.13004108'
-  COMPILE_SDK: '36'
+  COMPILE_SDK: '37'
+  COMPILE_SDK_MINOR: '1'
 
 jobs:
   engine:
@@ -194,7 +195,8 @@ jobs:
             "$SDKMANAGER" --list_installed 2>/dev/null | grep -E "platforms;android-3|build-tools" || true
           } >> "$LOG_FILE" 2>&1
           "$SDKMANAGER" --licenses < /dev/null >> "$LOG_FILE" 2>&1 || true
-          "$SDKMANAGER" "platforms;android-${COMPILE_SDK}" >> "$LOG_FILE" 2>&1 || true
+          "$SDKMANAGER" "platforms;android-${COMPILE_SDK}.${COMPILE_SDK_MINOR}" >> "$LOG_FILE" 2>&1 || true
+          "$SDKMANAGER" "platforms;android-${COMPILE_SDK}.0" >> "$LOG_FILE" 2>&1 || true
           echo "sdk.dir=$ANDROID_HOME" > local.properties
           ls "$ANDROID_HOME/platforms" | tee -a "$LOG_FILE"
 
