@@ -12,6 +12,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -24,7 +25,6 @@ import ir.subrunner.ui.BarRow
 import ir.subrunner.ui.EmptyState
 import ir.subrunner.ui.KeyValueRow
 import ir.subrunner.ui.SectionCard
-import kotlinx.coroutines.flow.Flow
 
 @Composable
 fun ResultsScreen(viewModel: AppViewModel) {

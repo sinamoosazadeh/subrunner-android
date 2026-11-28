@@ -470,7 +470,7 @@ class ImportPipeline(
         reasons: HashMap<String, Long>,
         onFlush: suspend () -> Unit,
         onStat: (SourceStat) -> Unit,
-        onCounters: (parsed: Long, unique: Long, duplicates: Long, unsupported: Long, blocked: Long, insecure: Long, candidates: Long) -> Unit,
+        onCounters: suspend (parsed: Long, unique: Long, duplicates: Long, unsupported: Long, blocked: Long, insecure: Long, candidates: Long) -> Unit,
     ) {
         val format = ContentSniffer.sniff(payload, contentType)
         var stat = SourceStat(

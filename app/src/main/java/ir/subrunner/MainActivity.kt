@@ -102,7 +102,7 @@ private fun AppRoot(viewModel: AppViewModel) {
     ) { }
     val consentLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.StartActivityForResult(),
-    ) { result -> viewModel.onConsentResult(result.resultCode == ComponentActivity.RESULT_OK) }
+    ) { result -> viewModel.onConsentResult(result.resultCode == android.app.Activity.RESULT_OK) }
 
     LaunchedEffect(Unit) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {

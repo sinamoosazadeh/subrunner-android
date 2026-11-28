@@ -36,6 +36,24 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
+      - name: Restore the pinned engine AAR
+        uses: actions/cache/restore@v4
+        with:
+          path: libbox-build/libbox.aar
+          key: libbox-aar-${{ hashFiles('native/libbox.lock', 'native/build-libbox.sh') }}
+          fail-on-cache-miss: false
+
+      - name: Stage engine AAR and SDK path
+        run: |
+          set -euo pipefail
+          mkdir -p app/libs
+          if [ ! -f libbox-build/libbox.aar ]; then
+            echo "::error::No cached engine AAR for this lock file. Run the Android CI workflow once (it builds and caches libbox.aar), then re-run this job."
+            exit 1
+          fi
+          cp libbox-build/libbox.aar app/libs/libbox.aar
+          echo "sdk.dir=${ANDROID_HOME}" > local.properties
+
       - name: Generate corpus
         env:
           CASES: ${{ github.event.inputs.cases || '250000' }}
