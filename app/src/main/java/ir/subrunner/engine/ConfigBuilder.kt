@@ -54,8 +54,10 @@ data class VpnConfigOptions(
     val includePackages: List<String> = emptyList(),
     val excludePackages: List<String> = emptyList(),
     val stack: String = "gvisor",
-    /** Optional direct outbound tag for the fallback failover chain. */
-    val failoverTags: List<String> = emptyList(),
+    /** URL used by the engine's urltest group to rank candidates. */
+    val probeUrl: String = "https://cp.cloudflare.com/generate_204",
+    val urltestInterval: String = "3m",
+    val urltestTolerance: Int = 100,
 )
 
 data class ProbeInbound(
@@ -73,24 +75,44 @@ data class ProbeInbound(
 object ConfigBuilder {
 
     const val TUN_IPV4 = "172.19.0.1/30"
+    const val AUTO_TAG = "auto"
     const val TUN_IPV6 = "fdfe:dcba:9876::1/126"
 
-    fun vpnConfig(node: Node, options: VpnConfigOptions): String {
-        val nodeTag = node.engineTag
+    fun vpnConfig(node: Node, options: VpnConfigOptions): String = vpnConfig(listOf(node), options)
+
+    /**
+     * TUN configuration for one or more candidates.
+     *
+     * With two or more candidates the engine's own `urltest` group performs the failover: it
+     * measures every candidate and switches automatically when the active one degrades, so
+     * failover is engine-native rather than a UI-level retry loop.
+     */
+    fun vpnConfig(nodes: List<Node>, options: VpnConfigOptions): String {
+        require(nodes.isNotEmpty()) { "at least one candidate is required" }
+        val tagged = nodes.mapIndexed { index, node -> "node-$index" to node }
+        val finalTag = if (tagged.size == 1) tagged.first().first else AUTO_TAG
+
         val outbounds = buildJsonArray {
-            add(OutboundMapper.toJson(node, nodeTag))
-            if (options.failoverTags.isNotEmpty()) {
-                // Direct outbound lets the user explicitly bypass the tunnel for excluded apps.
-                add(buildJsonObject {
-                    put("type", "direct")
-                    put("tag", "direct")
-                })
-            } else {
-                add(buildJsonObject {
-                    put("type", "direct")
-                    put("tag", "direct")
-                })
+            tagged.forEach { (tag, node) -> add(OutboundMapper.toJson(node, tag)) }
+            if (tagged.size > 1) {
+                add(
+                    buildJsonObject {
+                        put("type", "urltest")
+                        put("tag", AUTO_TAG)
+                        put("outbounds", buildJsonArray { tagged.forEach { (tag, _) -> add(JsonPrimitive(tag)) } })
+                        put("url", options.probeUrl)
+                        put("interval", options.urltestInterval)
+                        put("tolerance", options.urltestTolerance)
+                        put("idle_timeout", "30m")
+                    },
+                )
             }
+            add(
+                buildJsonObject {
+                    put("type", "direct")
+                    put("tag", "direct")
+                },
+            )
         }
 
         val addresses = buildJsonArray {
@@ -115,25 +137,21 @@ object ConfigBuilder {
             }
         }
 
-        val dnsSection = buildDnsSection(options, nodeTag)
-
         val document = buildJsonObject {
             put("log", buildJsonObject {
                 put("level", options.logLevel)
                 put("timestamp", true)
             })
-            put("dns", dnsSection)
+            put("dns", buildDnsSection(options, finalTag))
             put("inbounds", buildJsonArray { add(inbound) })
             put("outbounds", outbounds)
             put("route", buildJsonObject {
-                put("final", nodeTag)
+                put("final", finalTag)
                 put("auto_detect_interface", true)
                 put("default_domain_resolver", buildJsonObject { put("server", "dns-remote") })
             })
             put("experimental", buildJsonObject {
-                put("cache_file", buildJsonObject {
-                    put("enabled", false)
-                })
+                put("cache_file", buildJsonObject { put("enabled", false) })
             })
         }
         return document.toString()

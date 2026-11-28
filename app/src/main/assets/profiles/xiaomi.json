@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "profiles": [
+    {
+      "id": "poco",
+      "vendor": "xiaomi",
+      "deviceClass": "MID",
+      "titleEn": "POCO / Xiaomi (MIUI 15+, HyperOS)",
+      "titleFa": "پوکو / شیائومی (MIUI 15+ و HyperOS)",
+      "stepsEn": [
+        "Settings → Apps → SubRunner → Battery → choose 'Unrestricted'.",
+        "Settings → Apps → SubRunner → Autostart → enable (HyperOS keeps this in the app info page).",
+        "Settings → Battery → App battery saver → SubRunner → 'No restrictions'.",
+        "Recents screen → long press the SubRunner card → lock it, so the system does not swipe it away.",
+        "Settings → Apps → SubRunner → Notifications → allow the VPN channel."
+      ],
+      "stepsFa": [
+        "تنظیمات ← برنامه‌ها ← SubRunner ← باتری ← «بدون محدودیت» را انتخاب کنید.",
+        "تنظیمات ← برنامه‌ها ← SubRunner ← راه‌اندازی خودکار (Autostart) را فعال کنید.",
+        "تنظیمات ← باتری ← بهینه‌سازی باتری برنامه‌ها ← SubRunner ← «بدون محدودیت».",
+        "در صفحه‌ی برنامه‌های اخیر، کارت SubRunner را نگه دارید و قفل کنید تا از حافظه پاک نشود.",
+        "تنظیمات ← برنامه‌ها ← SubRunner ← اعلان‌ها ← کانال VPN را مجاز کنید."
+      ],
+      "components": [
+        "com.miui.securitycenter/com.miui.permcenter.autostart.AutoStartManagementActivity",
+        "com.miui.powerkeeper/com.miui.powerkeeper.ui.HiddenAppsConfigActivity"
+      ],
+      "sources": ["https://dontkillmyapp.com/xiaomi"],
+      "verified": false
+    }
+  ]
+}

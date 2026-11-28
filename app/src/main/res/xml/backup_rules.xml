@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <!-- Node credentials and settings must never leave the device. -->
+    <exclude domain="file" path="datastore/" />
+    <exclude domain="file" path="libbox/" />
+    <exclude domain="database" path="subrunner.db" />
+</full-backup-content>

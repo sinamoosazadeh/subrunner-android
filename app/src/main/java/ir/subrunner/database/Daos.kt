@@ -83,6 +83,21 @@ interface SourceDao {
 
     @Query("UPDATE source SET passedTotal = :passed, importedTotal = :imported, importedSupported = :supported WHERE id = :id")
     suspend fun recordYield(id: Long, passed: Long, imported: Long, supported: Long)
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertAll(sources: List<SourceEntity>)
+
+    @Query("SELECT COUNT(*) FROM source WHERE enabled = 1")
+    suspend fun enabledCount(): Int
+
+    @Query("UPDATE source SET enabled = 0 WHERE region != 'GLOBAL' AND userAdded = 0")
+    suspend fun disableRegional()
+
+    @Query("UPDATE source SET enabled = 1 WHERE region = :region AND userAdded = 0")
+    suspend fun enableRegion(region: String)
+
+    @Query("UPDATE source SET enabled = 1 WHERE region = 'GLOBAL' AND userAdded = 0 AND tier IN ('S','META')")
+    suspend fun enableGlobalDefaults()
 }
 
 @Dao
@@ -180,7 +195,8 @@ interface NodeDao {
           AND (:search = '' OR n.displayName LIKE '%' || :search || '%' OR n.host LIKE '%' || :search || '%')
           AND (:networkClass = '' OR s.networkClass = :networkClass)
           AND (:confirmedOnly = 0 OR s.confirmed = 1)
-          AND (s.bestLatencyMs IS NOT NULL AND s.bestLatencyMs >= :afterLatency)
+          AND (s.bestLatencyMs IS NOT NULL)
+          AND (s.bestLatencyMs > :afterLatency OR (s.bestLatencyMs = :afterLatency AND n.id > :afterId))
         ORDER BY s.bestLatencyMs ASC, n.id ASC
         LIMIT :limit
         """,
@@ -192,6 +208,7 @@ interface NodeDao {
         networkClass: String,
         confirmedOnly: Int,
         afterLatency: Long,
+        afterId: Long,
         limit: Int,
     ): List<PassedRow>
 
@@ -203,6 +220,51 @@ interface NodeDao {
 
     @Query("SELECT * FROM node")
     suspend fun allNodes(): List<NodeEntity>
+
+    // --- Repository queries -------------------------------------------------
+
+    @Query(
+        "SELECT n.* FROM node n LEFT JOIN node_state s ON s.nodeId = n.id " +
+            "WHERE s.nodeId IS NULL OR s.status = 'NEW' ORDER BY n.lastSeenAt DESC, n.id ASC LIMIT :limit",
+    )
+    suspend fun untested(limit: Int): List<NodeEntity>
+
+    @Query(
+        "SELECT n.* FROM node n JOIN node_state s ON s.nodeId = n.id " +
+            "WHERE s.status = 'PASSED' AND s.ttlExpiresAt > :now AND (:includeInsecure = 1 OR n.insecure = 0) " +
+            "ORDER BY s.bestLatencyMs ASC, s.bestThroughputKbps DESC LIMIT :limit",
+    )
+    suspend fun bestPassed(now: Long, includeInsecure: Int, limit: Int): List<NodeEntity>
+
+    @Query(
+        "SELECT n.* FROM node n JOIN node_state s ON s.nodeId = n.id " +
+            "WHERE s.status = :status ORDER BY s.bestLatencyMs ASC LIMIT :limit",
+    )
+    suspend fun byState(status: String, limit: Int): List<NodeEntity>
+
+    @Query(
+        "SELECT n.* FROM node n WHERE n.displayName LIKE :query OR n.host LIKE :query " +
+            "ORDER BY n.id DESC LIMIT :limit",
+    )
+    suspend fun search(query: String, limit: Int): List<NodeEntity>
+
+    @Query("SELECT s.status AS status, COUNT(*) AS total FROM node_state s GROUP BY s.status")
+    suspend fun statusCounts(): List<StatusCount>
+
+    @Query("UPDATE node_state SET status = :status WHERE nodeId = :nodeId")
+    suspend fun setStatus(nodeId: Long, status: String)
+
+    @Query("SELECT COUNT(*) FROM node WHERE sourceCount > 1")
+    fun observeMultiSourceCount(): Flow<Long>
+
+    @Query("DELETE FROM test_result WHERE nodeId = :nodeId AND id NOT IN (SELECT id FROM test_result WHERE nodeId = :nodeId ORDER BY at DESC LIMIT :keep)")
+    suspend fun trimResults(nodeId: Long, keep: Int)
+
+    @Query("SELECT * FROM test_result WHERE runId = :runId ORDER BY at DESC LIMIT 500")
+    suspend fun resultsByRun(runId: Long): List<TestResultEntity>
+
+    @Query("SELECT COUNT(*) FROM node_state WHERE status = 'PASSED' AND confirmed = 1")
+    fun observeConfirmedCount(): Flow<Long>
 }
 
 @Dao
@@ -224,6 +286,9 @@ interface RunDao {
 
     @Query("SELECT * FROM run WHERE state = 'RUNNING' ORDER BY startedAt DESC")
     suspend fun running(): List<RunEntity>
+
+    @Query("UPDATE run SET state = 'ABANDONED', endedAt = :now WHERE state = 'RUNNING'")
+    suspend fun abandonRunning(now: Long): Int
 }
 
 @Dao
@@ -283,10 +348,14 @@ interface ImportDao {
         return nodeId to isNew
     }
 
+    /** Keeps `node.sourceCount` truthful after a batch (provenance badges and dedupe stats). */
     @Transaction
-    suspend fun finishBatch(now: Long) {
-        // keep node.sourceCount in sync for provenance badges
+    suspend fun refreshSourceCounts() {
+        syncSourceCounts()
     }
+
+    @Query("UPDATE node SET sourceCount = (SELECT COUNT(*) FROM node_source WHERE node_source.nodeId = node.id) WHERE sourceCount != (SELECT COUNT(*) FROM node_source WHERE node_source.nodeId = node.id)")
+    suspend fun syncSourceCounts(): Int
 
     @Query("SELECT * FROM node WHERE fingerprint = :fingerprint LIMIT 1")
     suspend fun byFingerprint(fingerprint: String): NodeEntity?

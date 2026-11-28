@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "profiles": [
+    {
+      "id": "samsung",
+      "vendor": "samsung",
+      "deviceClass": "MID",
+      "titleEn": "Samsung (One UI 6+)",
+      "titleFa": "سامسونگ (One UI 6+)",
+      "stepsEn": [
+        "Settings → Battery → Background usage limits → remove SubRunner from 'Sleeping apps'.",
+        "Settings → Apps → SubRunner → Battery → 'Unrestricted'.",
+        "Settings → Device care → Battery → ensure SubRunner is not in 'Deep sleeping apps'."
+      ],
+      "stepsFa": [
+        "تنظیمات ← باتری ← محدودیت مصرف پس‌زمینه ← SubRunner را از «برنامه‌های خواب‌رفته» خارج کنید.",
+        "تنظیمات ← برنامه‌ها ← SubRunner ← باتری ← «بدون محدودیت».",
+        "تنظیمات ← مراقبت از دستگاه ← باتری ← SubRunner در «برنامه‌های خواب عمیق» نباشد."
+      ],
+      "components": [
+        "com.samsung.android.lool/com.samsung.android.sm.ui.battery.BatteryActivity"
+      ],
+      "sources": ["https://dontkillmyapp.com/samsung"],
+      "verified": false
+    },
+    {
+      "id": "oppo",
+      "vendor": "oppo",
+      "deviceClass": "MID",
+      "titleEn": "OPPO / realme (ColorOS)",
+      "titleFa": "اپو / ریلمی (ColorOS)",
+      "stepsEn": [
+        "Settings → Battery → App battery management → SubRunner → allow background activity.",
+        "Settings → Apps → SubRunner → Battery usage → 'Allow background activity'.",
+        "Lock the SubRunner card in the recents screen."
+      ],
+      "stepsFa": [
+        "تنظیمات ← باتری ← مدیریت باتری برنامه‌ها ← SubRunner ← اجازه‌ی فعالیت پس‌زمینه.",
+        "تنظیمات ← برنامه‌ها ← SubRunner ← مصرف باتری ← «اجازه‌ی فعالیت پس‌زمینه».",
+        "کارت SubRunner را در صفحه‌ی برنامه‌های اخیر قفل کنید."
+      ],
+      "components": [
+        "com.coloros.safecenter/com.coloros.safecenter.permission.startup.StartupAppListActivity"
+      ],
+      "sources": ["https://dontkillmyapp.com/oppo"],
+      "verified": false
+    },
+    {
+      "id": "vivo",
+      "vendor": "vivo",
+      "deviceClass": "MID",
+      "titleEn": "vivo / iQOO (OriginOS/Funtouch)",
+      "titleFa": "ویوو / iQOO",
+      "stepsEn": [
+        "Settings → Battery → Background power consumption management → SubRunner → allow.",
+        "Settings → Apps → SubRunner → Autostart → enable.",
+        "Enable 'High background power consumption' for SubRunner if present."
+      ],
+      "stepsFa": [
+        "تنظیمات ← باتری ← مدیریت مصرف پس‌زمینه ← SubRunner ← مجاز.",
+        "تنظیمات ← برنامه‌ها ← SubRunner ← راه‌اندازی خودکار ← فعال.",
+        "در صورت وجود، «مصرف بالای باتری در پس‌زمینه» را برای SubRunner فعال کنید."
+      ],
+      "components": ["com.vivo.permissionmanager/.activity.BgStartUpManagerActivity"],
+      "sources": ["https://dontkillmyapp.com/vivo"],
+      "verified": false
+    },
+    {
+      "id": "huawei",
+      "vendor": "huawei",
+      "deviceClass": "MID",
+      "titleEn": "Huawei / HONOR (EMUI/MagicOS)",
+      "titleFa": "هوآوی / آنر",
+      "stepsEn": [
+        "Settings → Battery → App launch → SubRunner → manage manually, enable all three toggles.",
+        "Settings → Apps → SubRunner → Battery → 'Unrestricted'."
+      ],
+      "stepsFa": [
+        "تنظیمات ← باتری ← راه‌اندازی برنامه ← SubRunner ← مدیریت دستی و فعال کردن هر سه گزینه.",
+        "تنظیمات ← برنامه‌ها ← SubRunner ← باتری ← «بدون محدودیت»."
+      ],
+      "components": ["com.huawei.systemmanager/.startupmgr.ui.StartupNormalAppListActivity"],
+      "sources": ["https://dontkillmyapp.com/huawei"],
+      "verified": false
+    },
+    {
+      "id": "generic",
+      "vendor": "generic",
+      "deviceClass": "MID",
+      "titleEn": "Any Android device (AOSP guidance)",
+      "titleFa": "هر دستگاه اندرویدی (راهنمای عمومی)",
+      "stepsEn": [
+        "Settings → Apps → SubRunner → Battery → 'Unrestricted' (ignore battery optimisations).",
+        "Allow notifications so the VPN status stays visible.",
+        "Keep VPN 'Always-on' only if you accept that traffic falls back to blocking when the tunnel is down."
+      ],
+      "stepsFa": [
+        "تنظیمات ← برنامه‌ها ← SubRunner ← باتری ← «بدون محدودیت» (نادیده گرفتن بهینه‌سازی باتری).",
+        "اجازه‌ی اعلان را بدهید تا وضعیت VPN همیشه دیده شود.",
+        "«همیشه روشن» VPN را فقط اگر می‌پذیرید که در قطع تونل ترافیک مسدود شود فعال کنید."
+      ],
+      "components": [],
+      "sources": ["https://developer.android.com/topic/performance/appstandby"],
+      "verified": true
+    }
+  ]
+}

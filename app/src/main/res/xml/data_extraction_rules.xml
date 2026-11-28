@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="file" path="datastore/" />
+        <exclude domain="file" path="libbox/" />
+        <exclude domain="database" path="subrunner.db" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="file" path="datastore/" />
+        <exclude domain="file" path="libbox/" />
+        <exclude domain="database" path="subrunner.db" />
+    </device-transfer>
+</data-extraction-rules>
