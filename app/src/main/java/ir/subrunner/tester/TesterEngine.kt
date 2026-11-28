@@ -371,7 +371,7 @@ class TesterEngine(
         // Reload is driven explicitly by the tester loop.
     }
 
-    override fun getSystemProxyStatus(): SystemProxyStatus = SystemProxyStatus()
+    override fun getSystemProxyStatus(): SystemProxyStatus? = SystemProxyStatus()
 
     override fun setSystemProxyEnabled(enabled: Boolean) {
         // The tester process never manipulates system proxy settings.
@@ -381,7 +381,7 @@ class TesterEngine(
         throw IllegalStateException("subrunner: crash trigger disabled")
     }
 
-    override fun writeDebugMessage(message: String) {
+    override fun writeDebugMessage(message: String?) {
         Log.d(TAG, "engine: $message")
     }
 

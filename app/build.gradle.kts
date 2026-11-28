@@ -14,7 +14,7 @@ fun prop(name: String, fallback: String): String =
 
 val appVersionCode: Int = prop("subrunner.versionCode", "1").toInt()
 val appVersionName: String = prop("subrunner.versionName", "1.0.0")
-val compileSdkValue: Int = prop("subrunner.compileSdk", "37").toInt()
+val compileSdkValue: Int = prop("subrunner.compileSdk", "36").toInt()
 val targetSdkValue: Int = prop("subrunner.targetSdk", "36").toInt()
 
 // Release signing is supplied by the environment (never committed).
@@ -27,7 +27,6 @@ val hasReleaseKey = !keystorePath.isNullOrBlank() && File(keystorePath).isFile()
 android {
     namespace = "ir.subrunner"
     compileSdk = compileSdkValue
-    compileSdkMinor = prop("subrunner.compileSdkMinor", "1").toInt()
     // No C/C++ sources live in the app module; the native engine arrives prebuilt as an AAR.
 
     defaultConfig {
@@ -73,7 +72,6 @@ android {
                 // debug identity and is explicitly reported as a TEST build by CI.
                 signingConfigs.getByName("debug")
             }
-            vcsInfo.include = false
         }
     }
 
@@ -81,7 +79,6 @@ android {
         abi {
             isEnable = true
             isUniversalApk = true
-            reset()
             include("arm64-v8a", "armeabi-v7a")
         }
     }
@@ -89,13 +86,6 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
-    }
-
-    kotlin {
-        compilerOptions {
-            jvmTarget.set(JvmTarget.JVM_17)
-            freeCompilerArgs.addAll("-Xjvm-default=all")
-        }
     }
 
     buildFeatures {
@@ -134,19 +124,6 @@ android {
         includeInApk = false
     }
 
-    applicationVariants.configureEach {
-        outputs.configureEach {
-            val output = this as com.android.build.gradle.internal.api.BaseVariantOutputImpl
-            val abi = output.getFilter(com.android.build.OutputFile.ABI)
-            val suffix = if (abi.isNullOrEmpty()) "universal" else abi
-            val signer = when {
-                buildType.name == "debug" -> "debug"
-                hasReleaseKey -> "release"
-                else -> "release-TESTKEY"
-            }
-            output.outputFileName = "SubRunner-$appVersionName-$suffix-$signer.apk"
-        }
-    }
 }
 
 dependencies {
@@ -165,7 +142,6 @@ dependencies {
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
-    implementation(libs.androidx.compose.material3.adaptive)
     implementation(libs.androidx.compose.material.icons.extended)
     debugImplementation(libs.androidx.compose.ui.tooling)
 
@@ -203,5 +179,6 @@ ksp {
 tasks.withType<KotlinCompile>().configureEach {
     compilerOptions {
         jvmTarget.set(JvmTarget.JVM_17)
+        freeCompilerArgs.add("-Xjvm-default=all")
     }
 }

@@ -455,14 +455,6 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         importError = null
     }
 
-    fun searchLogs(query: String): Flow<List<String>> = kotlinx.coroutines.flow.flow {
-        if (query.isBlank()) {
-            emit(emptyList())
-        } else {
-            emit(container.logRepository.search(query).map { "${it.level}/${it.tag}: ${it.message}" })
-        }
-    }
-
     fun refreshSourcesCaches() {
         viewModelScope.launch { container.nodeRepository.expirePassed() }
     }

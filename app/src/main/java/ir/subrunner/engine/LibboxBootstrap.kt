@@ -29,6 +29,13 @@ object LibboxBootstrap {
         options.crashReportSource = source
         options.appVersion = BuildConfig.VERSION_CODE.toString()
         options.appMarketingVersion = BuildConfig.VERSION_NAME
+        options.fixAndroidStack = true
+        options.platformMetadata = org.json.JSONObject().apply {
+            put("os", "Android ${android.os.Build.VERSION.RELEASE}")
+            put("sdk", android.os.Build.VERSION.SDK_INT)
+            put("manufacturer", android.os.Build.MANUFACTURER)
+            put("model", android.os.Build.MODEL)
+        }.toString()
         Libbox.setup(options)
         initialized = true
     }

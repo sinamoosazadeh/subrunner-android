@@ -464,7 +464,7 @@ class SubRunnerVpnService : VpnService(), CommandServerHandler {
         scope.launch { reloadEngine(config) }
     }
 
-    override fun getSystemProxyStatus(): SystemProxyStatus = SystemProxyStatus()
+    override fun getSystemProxyStatus(): SystemProxyStatus? = SystemProxyStatus()
 
     override fun setSystemProxyEnabled(enabled: Boolean) {
         // SubRunner never rewrites the device-wide HTTP proxy setting.
@@ -474,7 +474,7 @@ class SubRunnerVpnService : VpnService(), CommandServerHandler {
         throw IllegalStateException("subrunner: crash trigger disabled")
     }
 
-    override fun writeDebugMessage(message: String) {
+    override fun writeDebugMessage(message: String?) {
         Log.d(TAG, "engine: $message")
     }
 
