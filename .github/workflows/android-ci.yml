@@ -32,6 +32,7 @@ env:
   JAVA_VERSION: '17'
   NDK_VERSION: '28.0.13004108'
   COMPILE_SDK: '37'
+  COMPILE_SDK_MINOR: '1'
 
 jobs:
   engine:
@@ -73,24 +74,30 @@ jobs:
         if: steps.aar-cache.outputs.cache-hit != 'true'
         run: |
           set -uo pipefail
+          SDKMANAGER="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
           {
             echo "ANDROID_HOME=${ANDROID_HOME:-unset}"
-            echo "ANDROID_SDK_ROOT=${ANDROID_SDK_ROOT:-unset}"
-            SDKMANAGER="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
-            echo "sdkmanager=$SDKMANAGER exists=$([ -x "$SDKMANAGER" ] && echo yes || echo no)"
-            ls "${ANDROID_HOME}" 2>/dev/null
-            "$SDKMANAGER" --version 2>&1 | tail -2
+            echo "sdkmanager exists=$([ -x "$SDKMANAGER" ] && echo yes || echo no)"
             echo "--- available ndk / platform packages ---"
-            "$SDKMANAGER" --list 2>/dev/null | grep -E "^\s+(ndk;28|platforms;android-3[5-9])" | sort -u | head -40
-            echo "--- installed ---"
-            "$SDKMANAGER" --list_installed 2>/dev/null | head -40
-          } 2>&1 | tee -a "$LOG_FILE"
+            "$SDKMANAGER" --list 2>/dev/null | grep -E "^\s+(ndk;28|platforms;android-37)" | sort -u | head -20
+            echo "--- already installed ---"
+            "$SDKMANAGER" --list_installed 2>/dev/null | grep -E "ndk;|platforms;android-3" || true
+          } >> "$LOG_FILE" 2>&1
+          tail -30 "$LOG_FILE"
 
-          yes | "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
-          for pkg in "ndk;${NDK_VERSION}" "platforms;android-${COMPILE_SDK}" "cmake;3.22.1"; do
-            echo "installing $pkg"
-            yes | "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" "$pkg" 2>&1 | tail -5 | tee -a "$LOG_FILE"
-          done
+          echo "licenses..." >> "$LOG_FILE"
+          "$SDKMANAGER" --licenses < /dev/null >> "$LOG_FILE" 2>&1 || true
+
+          echo "installing ndk;${NDK_VERSION}" | tee -a "$LOG_FILE"
+          if ! "$SDKMANAGER" "ndk;${NDK_VERSION}" >> "$LOG_FILE" 2>&1; then
+            echo "NDK install reported an error, continuing to verification" | tee -a "$LOG_FILE"
+          fi
+          echo "installing platforms;android-${COMPILE_SDK}.${COMPILE_SDK_MINOR}" | tee -a "$LOG_FILE"
+          "$SDKMANAGER" "platforms;android-${COMPILE_SDK}.${COMPILE_SDK_MINOR}" >> "$LOG_FILE" 2>&1 || \
+            "$SDKMANAGER" "platforms;android-${COMPILE_SDK}.0" >> "$LOG_FILE" 2>&1 || true
+          tail -40 "$LOG_FILE"
+
+          ls "${ANDROID_HOME}/ndk" | tee -a "$LOG_FILE"
           if [ -d "${ANDROID_HOME}/ndk/${NDK_VERSION}" ]; then
             echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/${NDK_VERSION}" >> "$GITHUB_ENV"
             echo "ANDROID_NDK_ROOT=$ANDROID_HOME/ndk/${NDK_VERSION}" >> "$GITHUB_ENV"
@@ -182,17 +189,12 @@ jobs:
           set -uo pipefail
           SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           {
-            "$SDKMANAGER" --list_installed 2>/dev/null | head -30
-            echo "--- available platforms ---"
-            "$SDKMANAGER" --list 2>/dev/null | grep -E "^\s+platforms;android-3[5-9]" | sort -u | head -20
-          } 2>&1 | tee -a "$LOG_FILE"
-          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
-          for pkg in "platforms;android-${COMPILE_SDK}" "build-tools;36.0.0"; do
-            echo "installing $pkg" | tee -a "$LOG_FILE"
-            yes | "$SDKMANAGER" "$pkg" 2>&1 | tail -3 | tee -a "$LOG_FILE" || true
-          done
-          ls "$ANDROID_HOME/platforms" | tee -a "$LOG_FILE"
+            "$SDKMANAGER" --list_installed 2>/dev/null | grep -E "platforms;android-3|build-tools" || true
+          } >> "$LOG_FILE" 2>&1
+          "$SDKMANAGER" --licenses < /dev/null >> "$LOG_FILE" 2>&1 || true
+          "$SDKMANAGER" "platforms;android-${COMPILE_SDK}.${COMPILE_SDK_MINOR}" >> "$LOG_FILE" 2>&1 || true
           echo "sdk.dir=$ANDROID_HOME" > local.properties
+          ls "$ANDROID_HOME/platforms" | tee -a "$LOG_FILE"
 
       - uses: gradle/actions/setup-gradle@v4
         with:

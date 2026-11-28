@@ -27,6 +27,7 @@ val hasReleaseKey = !keystorePath.isNullOrBlank() && File(keystorePath).isFile()
 android {
     namespace = "ir.subrunner"
     compileSdk = compileSdkValue
+    compileSdkMinor = prop("subrunner.compileSdkMinor", "1").toInt()
     ndkVersion = "28.0.13004108"
 
     defaultConfig {
