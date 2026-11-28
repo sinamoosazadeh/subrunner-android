@@ -179,6 +179,13 @@ ksp {
     arg("room.generateKotlin", "true")
 }
 
+// Forward the parser-stress knobs from the Gradle CLI into the test JVM.
+tasks.withType<Test>().configureEach {
+    listOf("subrunner.stress.cases", "subrunner.stress.corpus").forEach { key ->
+        System.getProperty(key)?.let { systemProperty(key, it) }
+    }
+}
+
 tasks.withType<KotlinCompile>().configureEach {
     compilerOptions {
         jvmTarget.set(JvmTarget.JVM_17)

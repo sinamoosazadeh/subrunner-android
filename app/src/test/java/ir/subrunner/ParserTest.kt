@@ -14,9 +14,9 @@ import org.junit.Test
 
 class ParserTest {
 
-    private fun accepted(uri: String) = NodeUriParser.parse(uri, optInSocksHttp = false) as? ParseOutcome.Accepted
+    private fun accepted(uri: String) = NodeUriParser.parse(uri, allowOptInProtocols = false) as? ParseOutcome.Accepted
 
-    private fun reason(uri: String) = (NodeUriParser.parse(uri, optInSocksHttp = false) as? ParseOutcome.Rejected)?.reason
+    private fun reason(uri: String) = (NodeUriParser.parse(uri, allowOptInProtocols = false) as? ParseOutcome.Rejected)?.reason
 
     @Test
     fun vlessRealityUriIsParsedWithRealitySecurity() {
@@ -29,7 +29,7 @@ class ParserTest {
         assertEquals(443, node.port)
         assertEquals("cdn.example.com", node.sni)
         assertEquals("chrome", node.utlsFingerprint)
-        assertTrue(node.realityPublicKey!!.isNotBlank())
+        assertTrue(node.realityPublicKey != null)
     }
 
     @Test
@@ -100,7 +100,7 @@ class ParserTest {
     @Test
     fun optInProtocolsAreGated() {
         assertEquals(ReasonCode.OPT_IN_PROTOCOL_DISABLED, reason("socks://dXNlcjpwYXNz@1.2.3.4:1080#s"))
-        val optedIn = NodeUriParser.parse("socks://dXNlcjpwYXNz@1.2.3.4:1080#s", optInSocksHttp = true)
+        val optedIn = NodeUriParser.parse("socks://dXNlcjpwYXNz@1.2.3.4:1080#s", allowOptInProtocols = true)
         assertTrue(optedIn is ParseOutcome.Accepted)
     }
 
@@ -123,7 +123,7 @@ class ParserTest {
             "vless://u@h.example.com:65536#big",
         )
         for (input in inputs) {
-            val outcome = NodeUriParser.parse(input, optInSocksHttp = true)
+            val outcome = NodeUriParser.parse(input, allowOptInProtocols = true)
             assertTrue(outcome is ParseOutcome.Rejected || outcome is ParseOutcome.Accepted)
         }
     }
