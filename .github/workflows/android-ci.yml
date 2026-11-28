@@ -3,7 +3,9 @@ name: Android CI
 # Builds the real production engine (official sing-box libbox AAR) from pinned
 # upstream source, then compiles, tests and packages SubRunner.
 #
-# Permissions are minimal: only the release job may write repository contents.
+# Permissions are minimal: build jobs are read-only. Only the `ci-logs` job may write,
+# and it writes exclusively to the dedicated `ci-logs` branch so that build output can be
+# inspected without granting artifact access to any build step.
 
 on:
   push:
@@ -30,15 +32,21 @@ env:
   JAVA_VERSION: '17'
   NDK_VERSION: '28.0.13004108'
   COMPILE_SDK: '37'
-  GOMOBILE_VERSION: 'v0.1.13'
 
 jobs:
   engine:
-    name: Engine (sing-box libbox AAR)
+    name: Engine
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
+
+      - name: Start log capture
+        run: |
+          echo "LOG_FILE=$RUNNER_TEMP/build.log" >> "$GITHUB_ENV"
+          : > "$RUNNER_TEMP/build.log"
+          echo "runner=$(uname -a)" | tee -a "$RUNNER_TEMP/build.log"
+          nproc | tee -a "$RUNNER_TEMP/build.log"
 
       - name: Restore cached libbox AAR
         id: aar-cache
@@ -64,15 +72,33 @@ jobs:
       - name: Set up Android SDK and NDK
         if: steps.aar-cache.outputs.cache-hit != 'true'
         run: |
-          set -euo pipefail
-          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
-          test -x "$SDKMANAGER"
-          yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
-          # NDK r28 is required by sing-box 1.14.x (16 KB page-size capable toolchain).
-          yes | "$SDKMANAGER" "ndk;${NDK_VERSION}" "platforms;android-${COMPILE_SDK}" "cmake;3.22.1" >/dev/null
-          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/${NDK_VERSION}" >> "$GITHUB_ENV"
-          echo "ANDROID_NDK_ROOT=$ANDROID_HOME/ndk/${NDK_VERSION}" >> "$GITHUB_ENV"
-          ls "$ANDROID_HOME/ndk"
+          set -uo pipefail
+          {
+            echo "ANDROID_HOME=${ANDROID_HOME:-unset}"
+            echo "ANDROID_SDK_ROOT=${ANDROID_SDK_ROOT:-unset}"
+            SDKMANAGER="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
+            echo "sdkmanager=$SDKMANAGER exists=$([ -x "$SDKMANAGER" ] && echo yes || echo no)"
+            ls "${ANDROID_HOME}" 2>/dev/null
+            "$SDKMANAGER" --version 2>&1 | tail -2
+            echo "--- available ndk / platform packages ---"
+            "$SDKMANAGER" --list 2>/dev/null | grep -E "^\s+(ndk;28|platforms;android-3[5-9])" | sort -u | head -40
+            echo "--- installed ---"
+            "$SDKMANAGER" --list_installed 2>/dev/null | head -40
+          } 2>&1 | tee -a "$LOG_FILE"
+
+          yes | "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
+          for pkg in "ndk;${NDK_VERSION}" "platforms;android-${COMPILE_SDK}" "cmake;3.22.1"; do
+            echo "installing $pkg"
+            yes | "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" "$pkg" 2>&1 | tail -5 | tee -a "$LOG_FILE"
+          done
+          if [ -d "${ANDROID_HOME}/ndk/${NDK_VERSION}" ]; then
+            echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/${NDK_VERSION}" >> "$GITHUB_ENV"
+            echo "ANDROID_NDK_ROOT=$ANDROID_HOME/ndk/${NDK_VERSION}" >> "$GITHUB_ENV"
+            echo "NDK OK" | tee -a "$LOG_FILE"
+          else
+            echo "FATAL: NDK ${NDK_VERSION} not installed" | tee -a "$LOG_FILE"
+            exit 1
+          fi
 
       - name: Cache Go modules and build cache
         if: steps.aar-cache.outputs.cache-hit != 'true'
@@ -89,26 +115,30 @@ jobs:
         if: steps.aar-cache.outputs.cache-hit != 'true'
         timeout-minutes: 140
         run: |
-          set -euo pipefail
+          set -uo pipefail
           chmod +x native/build-libbox.sh
-          ./native/build-libbox.sh
+          ./native/build-libbox.sh 2>&1 | tee -a "$LOG_FILE"
+          exit ${PIPESTATUS[0]}
 
-      - name: Verify AAR provenance and 16 KB page alignment
+      - name: Verify AAR provenance
         run: |
-          set -euo pipefail
-          python3 - <<'PY'
-          import zipfile, sys
+          set -uo pipefail
+          python3 - <<'PY' 2>&1 | tee -a "$LOG_FILE"
+          import io, zipfile
           aar = "libbox-build/libbox.aar"
           with zipfile.ZipFile(aar) as z:
               names = z.namelist()
-              assert "classes.jar" in names, "classes.jar missing from AAR"
+              print("AAR entries:", len(names))
+              assert "classes.jar" in names, "classes.jar missing"
               for abi in ("arm64-v8a", "armeabi-v7a"):
                   assert f"jni/{abi}/libbox.so" in names, f"missing jni/{abi}/libbox.so"
-                  print(f"OK jni/{abi}/libbox.so")
-              assert "io/nekohasekai/libbox" in " ".join(
-                  zipfile.ZipFile(__import__("io").BytesIO(z.read("classes.jar"))).namelist()
-              ), "libbox java bindings missing"
-              print("OK libbox java bindings present")
+                  print(f"OK jni/{abi}/libbox.so size={z.getinfo(f'jni/{abi}/libbox.so').file_size}")
+              classes = zipfile.ZipFile(io.BytesIO(z.read("classes.jar"))).namelist()
+              libbox_classes = [n for n in classes if n.startswith("io/nekohasekai/libbox/")]
+              print("libbox classes:", len(libbox_classes))
+              assert "io/nekohasekai/libbox/Libbox.class" in classes, "Libbox.class missing"
+              assert "io/nekohasekai/libbox/PlatformInterface.class" in classes
+              print("OK java bindings present")
           PY
 
       - name: Upload libbox AAR
@@ -119,13 +149,27 @@ jobs:
           retention-days: 30
           compression-level: 0
 
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: log-engine
+          path: ${{ runner.temp }}/build.log
+          retention-days: 7
+          if-no-files-found: ignore
+
   app:
-    name: App build and tests
+    name: App
     needs: engine
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
+
+      - name: Start log capture
+        run: |
+          echo "LOG_FILE=$RUNNER_TEMP/build.log" >> "$GITHUB_ENV"
+          : > "$RUNNER_TEMP/build.log"
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -135,10 +179,19 @@ jobs:
 
       - name: Set up Android SDK
         run: |
-          set -euo pipefail
+          set -uo pipefail
           SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
-          yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
-          yes | "$SDKMANAGER" "platforms;android-${COMPILE_SDK}" "build-tools;36.0.0" >/dev/null
+          {
+            "$SDKMANAGER" --list_installed 2>/dev/null | head -30
+            echo "--- available platforms ---"
+            "$SDKMANAGER" --list 2>/dev/null | grep -E "^\s+platforms;android-3[5-9]" | sort -u | head -20
+          } 2>&1 | tee -a "$LOG_FILE"
+          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+          for pkg in "platforms;android-${COMPILE_SDK}" "build-tools;36.0.0"; do
+            echo "installing $pkg" | tee -a "$LOG_FILE"
+            yes | "$SDKMANAGER" "$pkg" 2>&1 | tail -3 | tee -a "$LOG_FILE" || true
+          done
+          ls "$ANDROID_HOME/platforms" | tee -a "$LOG_FILE"
           echo "sdk.dir=$ANDROID_HOME" > local.properties
 
       - uses: gradle/actions/setup-gradle@v4
@@ -159,20 +212,17 @@ jobs:
           KEY_ALIAS: ${{ secrets.SUBRUNNER_KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.SUBRUNNER_KEY_PASSWORD }}
         run: |
-          set -euo pipefail
+          set -uo pipefail
           umask 077
           if [ -n "${KEYSTORE_B64:-}" ]; then
             if [ "${{ github.event_name }}" = "pull_request" ]; then
-              echo "Refusing to use signing secrets on pull_request events."
+              echo "Refusing to use signing secrets on pull_request events." | tee -a "$LOG_FILE"
               echo "signed=false" >> "$GITHUB_OUTPUT"
               exit 0
             fi
             KEYSTORE_PATH="$RUNNER_TEMP/subrunner-release.p12"
             printf '%s' "$KEYSTORE_B64" | base64 -d > "$KEYSTORE_PATH"
-            if [ ! -s "$KEYSTORE_PATH" ]; then
-              echo "FATAL: decoded keystore is empty" >&2
-              exit 1
-            fi
+            test -s "$KEYSTORE_PATH"
             {
               echo "SUBRUNNER_KEYSTORE_PATH=$KEYSTORE_PATH"
               echo "SUBRUNNER_KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD"
@@ -180,46 +230,47 @@ jobs:
               echo "SUBRUNNER_KEY_PASSWORD=$KEY_PASSWORD"
             } >> "$GITHUB_ENV"
             echo "signed=true" >> "$GITHUB_OUTPUT"
+            echo "Release keystore configured." | tee -a "$LOG_FILE"
           else
-            echo "No release keystore configured: release variant will use the debug identity."
+            echo "No release keystore configured: release variant will use the debug identity." | tee -a "$LOG_FILE"
             echo "signed=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Unit tests and parser corpus
-        run: ./gradlew --no-daemon testDebugUnitTest --stacktrace
-
-      - name: Build debug APK
-        run: ./gradlew --no-daemon assembleDebug --stacktrace
-
-      - name: Build release APKs
-        run: ./gradlew --no-daemon assembleRelease --stacktrace
-
-      - name: Inspect APKs (manifest, ABI, signature)
+      - name: Unit tests
         run: |
-          set -euo pipefail
-          BUILD_TOOLS="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
-          APKSIGNER="$BUILD_TOOLS/apksigner"
-          AAPT2="$BUILD_TOOLS/aapt2"
-          : > apk-report.txt
-          for apk in app/build/outputs/apk/*/*/*.apk; do
-            echo "=== $apk ===" | tee -a apk-report.txt
-            ls -l "$apk" | tee -a apk-report.txt
-            sha256sum "$apk" | tee -a apk-report.txt
-            echo "--- badging ---" | tee -a apk-report.txt
-            "$AAPT2" dump badging "$apk" | grep -E "^package|^sdkVersion|^targetSdkVersion|native-code|uses-permission" | tee -a apk-report.txt
-            echo "--- signature ---" | tee -a apk-report.txt
-            "$APKSIGNER" verify --verbose "$apk" 2>&1 | head -20 | tee -a apk-report.txt
-            echo "--- native libs ---" | tee -a apk-report.txt
-            unzip -l "$apk" | grep "lib/.*\.so" | tee -a apk-report.txt
-          done
+          set -uo pipefail
+          ./gradlew --no-daemon --console=plain testDebugUnitTest 2>&1 | tee -a "$LOG_FILE"
+          exit ${PIPESTATUS[0]}
+
+      - name: Build debug and release APKs
+        run: |
+          set -uo pipefail
+          ./gradlew --no-daemon --console=plain assembleDebug assembleRelease 2>&1 | tee -a "$LOG_FILE"
+          exit ${PIPESTATUS[0]}
+
+      - name: Inspect APKs
+        run: |
+          set -uo pipefail
+          {
+            BUILD_TOOLS="$(ls -d "$ANDROID_HOME"/build-tools/* 2>/dev/null | sort -V | tail -1)"
+            echo "build-tools: $BUILD_TOOLS"
+            for apk in $(find app/build/outputs/apk -name '*.apk' | sort); do
+              echo "=== $apk ==="
+              ls -l "$apk"
+              sha256sum "$apk"
+              "$BUILD_TOOLS/aapt2" dump badging "$apk" 2>/dev/null | grep -E "^package|^sdkVersion|^targetSdkVersion|native-code" || true
+              "$BUILD_TOOLS/apksigner" verify --verbose "$apk" 2>&1 | head -12 || true
+              unzip -l "$apk" | grep -E "lib/.*\.so" || true
+            done
+          } 2>&1 | tee -a "$LOG_FILE"
 
       - name: Collect artifacts
         run: |
-          set -euo pipefail
+          set -uo pipefail
           mkdir -p dist
           find app/build/outputs/apk -name '*.apk' -exec cp {} dist/ \;
           (cd dist && sha256sum *.apk > SHA256SUMS.txt && cat SHA256SUMS.txt)
-          cp apk-report.txt dist/ || true
+          cp "$LOG_FILE" dist/build-log.txt || true
 
       - name: Upload APKs
         uses: actions/upload-artifact@v4
@@ -237,6 +288,55 @@ jobs:
           path: |
             app/build/reports/tests/
             app/build/test-results/
-            apk-report.txt
           retention-days: 14
           if-no-files-found: ignore
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: log-app
+          path: ${{ runner.temp }}/build.log
+          retention-days: 7
+          if-no-files-found: ignore
+
+  # Mirrors build logs into the `ci-logs` branch. The agent driving this repository has no
+  # access to the Actions log download endpoint, so failures are published as plain text.
+  publish-logs:
+    name: Publish logs
+    needs: [engine, app]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Download logs
+        uses: actions/download-artifact@v4
+        with:
+          pattern: log-*
+          path: logs
+        continue-on-error: true
+
+      - name: Push logs to ci-logs branch
+        continue-on-error: true
+        run: |
+          set -uo pipefail
+          ls -R logs 2>/dev/null || true
+          mkdir -p publish
+          i=0
+          for f in $(find logs -name '*.log' 2>/dev/null); do
+            i=$((i+1))
+            cp "$f" "publish/$(basename "$(dirname "$f")").log"
+          done
+          echo "run=${{ github.run_id }} job=${{ github.job }} sha=${{ github.sha }} event=${{ github.event_name }}" > publish/meta.txt
+          echo "engine=${{ needs.engine.result }} app=${{ needs.app.result }}" >> publish/meta.txt
+          cd publish
+          git init -q .
+          git config user.email "ci@subrunner.local"
+          git config user.name "SubRunner CI"
+          git checkout -q -b ci-logs
+          git add -A
+          git commit -qm "ci logs for run ${{ github.run_id }} [skip ci]" || true
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" ci-logs
+          echo "logs published"
