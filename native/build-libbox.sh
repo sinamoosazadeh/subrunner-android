@@ -55,14 +55,15 @@ build_one() {
   local out="${OUT_DIR}/libbox-${aar_abi}.aar"
   echo "== building libbox for android/${go_arch} -> ${aar_abi} =="
   rm -f "${out}"
-  gomobile bind -v \
+  # -buildvcs is a `go build` flag, never a linker flag: pass it through GOFLAGS.
+  GOFLAGS="${GOFLAGS:-} -buildvcs=false" gomobile bind -v \
     -target "android/${go_arch}" \
     -androidapi "${ANDROID_API}" \
     -javapkg=io.nekohasekai \
     -libname=box \
     -o "${out}" \
     -trimpath \
-    -ldflags "-buildvcs=false ${LDFLAGS}" \
+    -ldflags "${LDFLAGS}" \
     -tags "${BUILD_TAGS}" \
     ./experimental/libbox
   test -f "${out}" || { echo "FATAL: ${out} missing" >&2; exit 1; }
