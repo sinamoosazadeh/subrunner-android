@@ -89,7 +89,18 @@ object ConfigBuilder {
      */
     fun vpnConfig(nodes: List<Node>, options: VpnConfigOptions): String {
         require(nodes.isNotEmpty()) { "at least one candidate is required" }
-        val tagged = nodes.mapIndexed { index, node -> "node-$index" to node }
+        // Tags are derived from the node fingerprint so that a tag is stable across sessions and
+        // identical in the probe and VPN documents; duplicates only need a numeric suffix.
+        val used = mutableSetOf<String>()
+        val tagged = nodes.map { node ->
+            var tag = node.engineTag
+            var suffix = 2
+            while (!used.add(tag)) {
+                tag = "${node.engineTag}-$suffix"
+                suffix++
+            }
+            tag to node
+        }
         val finalTag = if (tagged.size == 1) tagged.first().first else AUTO_TAG
 
         val outbounds = buildJsonArray {

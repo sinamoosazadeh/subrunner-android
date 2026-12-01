@@ -22,7 +22,7 @@ class ParserTest {
     fun vlessRealityUriIsParsedWithRealitySecurity() {
         val uri = "vless://11111111-2222-3333-4444-555555555555@example.com:443" +
             "?encryption=none&security=reality&sni=cdn.example.com&fp=chrome" +
-            "&pbk=abcdefghijklmnopqrstuvwxyz0123456789abcdefghij&sid=0123&type=tcp&flow=xtls-rprx-vision#Node1"
+            "&pbk=abcdefghijklmnopqrstuvwxyz0123456789abcdefg&sid=0123&type=tcp&flow=xtls-rprx-vision#Node1"
         val node = accepted(uri)!!.node
         assertEquals(NodeProtocol.VLESS, node.protocol)
         assertEquals(Security.REALITY, node.security)
@@ -46,7 +46,7 @@ class ParserTest {
     @Test
     fun shadowsocks2022IsParsed() {
         val userInfo = java.util.Base64.getUrlEncoder().withoutPadding()
-            .encodeToString("2022-blake3-aes-256-gcm:YWJjZGVmZ2hpamtsbW5vcA==".toByteArray())
+            .encodeToString("2022-blake3-aes-256-gcm:MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=".toByteArray())
         val node = accepted("ss://$userInfo@ss.example.com:8388#ss2022")!!.node
         assertEquals(NodeProtocol.SHADOWSOCKS, node.protocol)
         assertEquals(8388, node.port)
@@ -130,9 +130,9 @@ class ParserTest {
 
     @Test
     fun privateAndLoopbackHostsAreBlocked() {
-        assertEquals(ReasonCode.BLOCKED_HOST_LOOPBACK, reason("vless://u@127.0.0.1:443#a"))
-        assertEquals(ReasonCode.BLOCKED_HOST_PRIVATE, reason("vless://u@192.168.1.10:443#a"))
-        assertEquals(ReasonCode.BLOCKED_HOST_LINK_LOCAL, reason("vless://u@169.254.169.254:80#a"))
+        assertEquals(ReasonCode.BLOCKED_HOST_LOOPBACK, reason("vless://11111111-2222-3333-4444-555555555555@127.0.0.1:443#a"))
+        assertEquals(ReasonCode.BLOCKED_HOST_PRIVATE, reason("vless://11111111-2222-3333-4444-555555555555@192.168.1.10:443#a"))
+        assertEquals(ReasonCode.BLOCKED_HOST_LINK_LOCAL, reason("vless://11111111-2222-3333-4444-555555555555@169.254.169.254:80#a"))
     }
 
     @Test
