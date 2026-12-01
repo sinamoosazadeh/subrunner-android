@@ -1,7 +1,7 @@
 # Test report
 
-Status: **verified through run `46600563265`** (commit `c52d5a6`, `Android CI`, Engine + App +
-Publish logs all green). Every statement below is backed by a run id or by a file in this
+Status: **verified through run `46601715890`** (commit `261986c`, `Android CI`, Engine + App +
+Publish logs all green; `Parser stress` `46601715728` green). Every statement below is backed by a run id or by a file in this
 repository; nothing is predicted. Claims that were not executed are collected in
 [What is *not* verified](#what-is-not-verified).
 
@@ -9,37 +9,46 @@ repository; nothing is predicted. Claims that were not executed are collected in
 
 | Gate | Command | Where | What it proves | Last green |
 | --- | --- | --- | --- | --- |
-| Engine build | `native/build-libbox.sh` | `Android CI → Engine` | the pinned sing-box `v1.14.6` commit compiles into `libbox.aar` for arm64-v8a and armeabi-v7a | `46600563265` |
-| AAR provenance | python zip inspection | `Android CI → Engine` | `classes.jar`, both `libbox.so`, `Libbox.class`, `PlatformInterface.class`, 210 `io/nekohasekai/libbox/*` classes exist | `46600563265` |
-| Engine strip | `llvm-strip --strip-unneeded` + `llvm-nm -D` | `Android CI → Engine` | stripping does not remove the JNI entry points (1260 `Java_io_nekohasekai_libbox_*` symbols kept) | `46600563265` |
-| JVM unit tests | `./gradlew testDebugUnitTest` | `Android CI → App` | 20 tests, 0 failures, 0 errors, 0 skipped | `46600563265` |
-| APK build | `./gradlew assembleDebug assembleRelease` | `Android CI → App` | the app compiles, links the engine and signs | `46600563265` |
-| APK inspection | `aapt2 dump badging`, `apksigner verify`, `unzip -l` | `Android CI → App` | `ir.subrunner.app`, minSdk 26, targetSdk 36, compiled against SDK 37, APK Signature Scheme v2 verified, `lib/*/libbox.so` present | `46600563265` |
-| Release set | `Collect artifacts` | `Android CI → App` | `dist/` contains exactly `SubRunner-universal-release.apk`, `SubRunner-arm64-v8a-release.apk`, `SubRunner-armeabi-v7a-release.apk`, `SHA256SUMS.txt`, `BUILD_INFO.txt`; the step fails if any of the three is missing | `46600563265` |
-| Parser campaign | `scripts/generate_parser_corpus.py` + `ParserStressTest` | `Parser stress` | 250,000 generated hostile inputs are classified deterministically without a throw | `46600563334` |
+| Engine build | `native/build-libbox.sh` | `Android CI → Engine` | the pinned sing-box `v1.14.6` commit compiles into `libbox.aar` for arm64-v8a and armeabi-v7a | `46601715890` |
+| AAR provenance | python zip inspection | `Android CI → Engine` | `classes.jar`, both `libbox.so`, `Libbox.class`, `PlatformInterface.class`, 210 `io/nekohasekai/libbox/*` classes exist | `46601715890` |
+| Engine strip | `llvm-strip --strip-unneeded` + `llvm-nm -D` | `Android CI → Engine` | stripping does not remove the JNI entry points (1260 `Java_io_nekohasekai_libbox_*` symbols kept) | `46601715890` |
+| JVM unit tests | `./gradlew testDebugUnitTest` | `Android CI → App` | 20 tests, 0 failures, 0 errors, 0 skipped | `46601715890` |
+| APK build | `./gradlew assembleDebug assembleRelease` | `Android CI → App` | the app compiles, links the engine and signs | `46601715890` |
+| APK inspection | `aapt2 dump badging`, `apksigner verify`, `unzip -l` | `Android CI → App` | `ir.subrunner.app`, minSdk 26, targetSdk 36, compiled against SDK 37, APK Signature Scheme v2 verified, `lib/*/libbox.so` present | `46601715890` |
+| Release set | `Collect artifacts` | `Android CI → App` | `dist/` contains exactly `SubRunner-universal-release.apk`, `SubRunner-arm64-v8a-release.apk`, `SubRunner-armeabi-v7a-release.apk`, `SHA256SUMS.txt`, `BUILD_INFO.txt`; the step fails if any of the three is missing | `46601715890` |
+| Parser campaign | `scripts/generate_parser_corpus.py` + `ParserStressTest` | `Parser stress` | 250,000 generated hostile inputs are classified deterministically without a throw | `46601715728` |
 
 ## Evidence from the last green App run
 
-`ci-logs` branch, `log-app.log` of run `46600563265`:
+`ci-logs` branch, `log-app.log` of run `46601715890`:
 
 ```
 === unit test summary ===
 tests=20 failures=0 errors=0 skipped=0
 RESULT: PASS
 === dist ===
--rw-r--r--  571 BUILD_INFO.txt
--rw-r--r--  296 SHA256SUMS.txt
--rw-r--r--  73033700 SubRunner-arm64-v8a-release.apk
--rw-r--r--  68476258 SubRunner-armeabi-v7a-release.apk
--rw-r--r-- 139175611 SubRunner-universal-release.apk
+-rw-r--r--   1504 BUILD_INFO.txt
+-rw-r--r--    296 SHA256SUMS.txt
+-rw-r--r-- 73033700 SubRunner-arm64-v8a-release.apk
+-rw-r--r-- 68476258 SubRunner-armeabi-v7a-release.apk
+-rw-r--r--139175611 SubRunner-universal-release.apk
 ```
 
 SHA-256 (same run, from `SHA256SUMS.txt`):
 
 ```
-f636e13fd7c146b8058fd4d8c429d18e4651c4ed30bacfdc597d4b36cc7ac18c  SubRunner-arm64-v8a-release.apk
-41ad21a09bf291407f41062689ac49d93a5dacd5b556dcb0754dce7a45e192e8  SubRunner-armeabi-v7a-release.apk
-393342ebeb0ce12853f3c4839bc21a887c3befcc3b0aa5943c1c140eb1ca50a2  SubRunner-universal-release.apk
+de26c616a81ac8d5a12bd7fd0d323e051f27bf28c8ee8fa13256e1bc028f2bce  SubRunner-arm64-v8a-release.apk
+dbf6a171e63bb9d148dcb23be4273ec68ad33895e29ca0fa4b8c15a81c6cab64  SubRunner-armeabi-v7a-release.apk
+1f09e6b85c95d94d9359c07e76289ccdd85ecc53417814cdbc6127a9e32375e5  SubRunner-universal-release.apk
+```
+
+`BUILD_INFO.txt` of the same run names the signer, which is what makes the signing status auditable
+instead of implied:
+
+```
+signing: false (false = Android debug identity, replace with an owner keystore)
+V2 Signer: certificate DN: C=US, O=Android, CN=Android Debug
+V2 Signer: certificate SHA-256 digest: 2b5f06778eb7eb0543fe8e75d6c1f26f1c98ea4801bd6741f56a5557b651a18d
 ```
 
 These hashes are of *that* commit's binaries; each new build produces its own

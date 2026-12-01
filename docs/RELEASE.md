@@ -2,7 +2,7 @@
 
 ## What CI produces
 
-| Artifact | Contents | Size (run 46600563265) |
+| Artifact | Contents | Size (run 46601715890) |
 | --- | --- | --- |
 | `SubRunner-universal-release.apk` | both ABIs in one APK | 139,175,611 B |
 | `SubRunner-arm64-v8a-release.apk` | POCO X6 Pro / any arm64 device | 73,033,700 B |
@@ -13,8 +13,10 @@
 All five are attached to the workflow run as the `subrunner-apks` artifact; on a `workflow_dispatch`
 run with `publish_release: true` they are also attached to a GitHub Release.
 
-The signing block of the last verified run (`46600563265`, commit `c52d5a6`) is
-`signing: false`, i.e. the three APKs are signed with the **Android debug identity**. They install
+The signing block of the last verified run (`46601715890`, commit `261986c`) is
+`signing: false`, i.e. the three APKs are signed with the **Android debug identity**:
+`CN=Android Debug`, certificate SHA-256
+`2b5f06778eb7eb0543fe8e75d6c1f26f1c98ea4801bd6741f56a5557b651a18d`. They install
 and run, but they are not store-quality and cannot be upgraded in place by a build signed with a
 different key. Set the four secrets below and re-run to get owner-signed APKs.
 
