@@ -326,17 +326,17 @@ jobs:
           {
             echo "=== unit test summary ==="
             python3 - <<'PY'
-import glob, xml.etree.ElementTree as ET
-total = failures = errors = skipped = 0
-for path in sorted(glob.glob("app/build/test-results/testDebugUnitTest/*.xml")):
-    root = ET.parse(path).getroot()
-    total += int(root.get("tests", 0))
-    failures += int(root.get("failures", 0))
-    errors += int(root.get("errors", 0))
-    skipped += int(root.get("skipped", 0))
-print(f"tests={total} failures={failures} errors={errors} skipped={skipped}")
-print("RESULT: " + ("PASS" if failures == 0 and errors == 0 and total > 0 else "FAIL"))
-PY
+          import glob, xml.etree.ElementTree as ET
+          total = failures = errors = skipped = 0
+          for path in sorted(glob.glob("app/build/test-results/testDebugUnitTest/*.xml")):
+              root = ET.parse(path).getroot()
+              total += int(root.get("tests", 0))
+              failures += int(root.get("failures", 0))
+              errors += int(root.get("errors", 0))
+              skipped += int(root.get("skipped", 0))
+          print(f"tests={total} failures={failures} errors={errors} skipped={skipped}")
+          print("RESULT: " + ("PASS" if failures == 0 and errors == 0 and total > 0 else "FAIL"))
+          PY
             echo "=== dist ==="
           } 2>&1 | tee -a "$LOG_FILE"
           mkdir -p dist
