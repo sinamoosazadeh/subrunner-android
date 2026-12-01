@@ -1,0 +1,11 @@
+runner=Linux runnervm0j63q 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+4
+AAR entries: 7
+OK jni/arm64-v8a/libbox.so size=70588384
+OK jni/armeabi-v7a/libbox.so size=66028236
+libbox classes: 210
+OK java bindings present
+stripping with: /usr/local/lib/android/sdk/ndk/27.3.13750724/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip
+OK jni/arm64-v8a/libbox.so: 70588384 -> 70588384 bytes, 1260 JNI symbols kept
+OK jni/armeabi-v7a/libbox.so: 66028236 -> 66028228 bytes, 1260 JNI symbols kept
+rebuilt AAR size=46353543 bytes

@@ -1,0 +1,641 @@
+  build-tools;34.0.0                 | 34.0.0        | Android SDK Build-Tools 34       | build-tools/34.0.0                
+  build-tools;35.0.0                 | 35.0.0        | Android SDK Build-Tools 35       | build-tools/35.0.0                
+  build-tools;35.0.1                 | 35.0.1        | Android SDK Build-Tools 35.0.1   | build-tools/35.0.1                
+  build-tools;36.0.0                 | 36.0.0        | Android SDK Build-Tools 36       | build-tools/36.0.0                
+  build-tools;36.1.0                 | 36.1.0        | Android SDK Build-Tools 36.1     | build-tools/36.1.0                
+  build-tools;37.0.0                 | 37.0.0        | Android SDK Build-Tools 37       | build-tools/37.0.0                
+  platforms;android-34               | 3             | Android SDK Platform 34          | platforms/android-34              
+  platforms;android-34-ext10         | 1             | Android SDK Platform 34-ext10    | platforms/android-34-ext10        
+  platforms;android-34-ext11         | 1             | Android SDK Platform 34-ext11    | platforms/android-34-ext11        
+  platforms;android-34-ext12         | 1             | Android SDK Platform 34-ext12    | platforms/android-34-ext12        
+  platforms;android-34-ext8          | 1             | Android SDK Platform 34-ext8     | platforms/android-34-ext8         
+  platforms;android-35               | 2             | Android SDK Platform 35          | platforms/android-35              
+  platforms;android-35-ext14         | 1             | Android SDK Platform 35-ext14    | platforms/android-35-ext14        
+  platforms;android-35-ext15         | 1             | Android SDK Platform 35-ext15    | platforms/android-35-ext15        
+  platforms;android-36               | 2             | Android SDK Platform 36          | platforms/android-36              
+  platforms;android-36-ext18         | 1             | Android SDK Platform 36-ext18    | platforms/android-36-ext18        
+  platforms;android-36-ext19         | 1             | Android SDK Platform 36-ext19    | platforms/android-36-ext19        
+  platforms;android-36.1             | 1             | Android SDK Platform 36.1        | platforms/android-36.1            
+  platforms;android-37.0             | 2             | Android SDK Platform 37.0        | platforms/android-37.0            
+  platforms;android-37.1             | 1             | Android SDK Platform 37.1        | platforms/android-37.1            
+  platforms;android-37.2             | 2             | Android SDK Platform 37.2        | platforms/android-37.2            
+  platforms;android-37.2-beta1       | 1             | Android SDK Platform 37.2-beta1  | platforms/android-37.2-beta1      
+  platforms;android-37.2-beta2       | 2             | Android SDK Platform 37.2-beta2  | platforms/android-37.2-beta2      
+  platforms;android-37.2-beta3       | 3             | Android SDK Platform 37.2-beta3  | platforms/android-37.2-beta3      
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       [=========                              ] 25% Fetch remote repository...        [==========                             ] 26% Fetch remote repository...        [============                           ] 31% Fetch remote repository...        [============                           ] 32% Fetch remote repository...        [=============                          ] 33% Fetch remote repository...        [=============                          ] 35% Fetch remote repository...        [==============                         ] 36% Fetch remote repository...        [==============                         ] 37% Fetch remote repository...        [===============                        ] 38% Fetch remote repository...        [===============                        ] 39% Fetch remote repository...        [================                       ] 40% Fetch remote repository...        [================                       ] 41% Fetch remote repository...        [================                       ] 42% Fetch remote repository...        [=================                      ] 44% Fetch remote repository...        [=================                      ] 45% Fetch remote repository...        [==================                     ] 46% Fetch remote repository...        [==================                     ] 47% Fetch remote repository...        [===================                    ] 48% Fetch remote repository...        [===================                    ] 49% Fetch remote repository...        [====================                   ] 50% Fetch remote repository...        [====================                   ] 51% Fetch remote repository...        [====================                   ] 53% Fetch remote repository...        [=====================                  ] 54% Fetch remote repository...        [=====================                  ] 55% Fetch remote repository...        [======================                 ] 56% Fetch remote repository...        [======================                 ] 57% Fetch remote repository...        [=======================                ] 58% Fetch remote repository...        [=======================                ] 59% Fetch remote repository...        [========================               ] 60% Fetch remote repository...        [========================               ] 61% Fetch remote repository...        [=========================              ] 63% Fetch remote repository...        [=========================              ] 64% Fetch remote repository...        [=========================              ] 65% Fetch remote repository...        [==========================             ] 66% Fetch remote repository...        [==========================             ] 67% Fetch remote repository...        [===========================            ] 68% Fetch remote repository...        [===========================            ] 69% Fetch remote repository...        [============================           ] 70% Fetch remote repository...        [============================           ] 72% Fetch remote repository...        [=============================          ] 73% Fetch remote repository...        [=============================          ] 74% Fetch remote repository...        [=============================          ] 75% Fetch remote repository...        [=============================          ] 75% Computing updates...              [=======================================] 100% Computing updates...             
+7 of 8 SDK package licenses not accepted.
+Review licenses that have not been accepted (y/N)? 
+Loading package information...                                                  Loading local repository...                                                     [                                       ] 3% Loading local repository...        [                                       ] 3% Fetch remote repository...         [=                                      ] 3% Fetch remote repository...         [=                                      ] 4% Fetch remote repository...         [=                                      ] 5% Fetch remote repository...         [==                                     ] 5% Fetch remote repository...         [==                                     ] 6% Fetch remote repository...         [==                                     ] 7% Fetch remote repository...         [==                                     ] 7% Computing updates...               [===                                    ] 8% Computing updates...               [===                                    ] 10% Computing updates...              [=======================================] 100% Computing updates...             
+
+Loading package information...                                                  Loading local repository...                                                     [                                       ] 3% Loading local repository...        [                                       ] 3% Fetch remote repository...         [=                                      ] 3% Fetch remote repository...         [=                                      ] 4% Fetch remote repository...         [=                                      ] 5% Fetch remote repository...         [==                                     ] 5% Fetch remote repository...         [==                                     ] 6% Fetch remote repository...         [==                                     ] 7% Fetch remote repository...         [==                                     ] 7% Computing updates...               [===                                    ] 8% Computing updates...               [===                                    ] 10% Computing updates...              [=======================================] 100% Computing updates...             
+
+android-34
+android-34-ext10
+android-34-ext11
+android-34-ext12
+android-34-ext8
+android-35
+android-35-ext14
+android-35-ext15
+android-36
+android-36-ext18
+android-36-ext19
+android-36.1
+android-37.0
+android-37.1
+android-37.2
+android-37.2-beta1
+android-37.2-beta2
+android-37.2-beta3
+No release keystore configured: release variant will use the debug identity.
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.7.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :app
+WARNING: The option setting 'android.builtInKotlin=false' is deprecated.
+The current default is 'true'.
+It will be removed in version 10.0 of the Android Gradle plugin.
+Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
+WARNING: The option setting 'android.newDsl=false' is deprecated.
+The current default is 'true'.
+It will be removed in version 10.0 of the Android Gradle plugin.
+Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
+WARNING: API 'applicationVariants' is obsolete and has been replaced with 'AndroidComponentsExtension'.
+It will be removed in version 10.0 of the Android Gradle plugin.
+The legacy variant API is disabled by default in AGP 9.0, but can be re-enabled by adding 
+    android.newDsl=false
+to this project's gradle.properties file.
+For more information, see http://developer.android.com/build/r/new-dsl.
+
+To determine what is calling applicationVariants, use -Pandroid.debug.obsoleteApi=true on the command line to display more information.
+Add android.sync.suppressAgpWarnings=DEPRECATED_DSL to the gradle.properties file to suppress this warning.
+WARNING: API 'testVariants' is obsolete and has been replaced with 'AndroidComponentsExtension'.
+It will be removed in version 10.0 of the Android Gradle plugin.
+The legacy variant API is disabled by default in AGP 9.0, but can be re-enabled by adding 
+    android.newDsl=false
+to this project's gradle.properties file.
+For more information, see http://developer.android.com/build/r/new-dsl.
+
+To determine what is calling testVariants, use -Pandroid.debug.obsoleteApi=true on the command line to display more information.
+Add android.sync.suppressAgpWarnings=DEPRECATED_DSL to the gradle.properties file to suppress this warning.
+WARNING: API 'unitTestVariants' is obsolete and has been replaced with 'AndroidComponentsExtension'.
+It will be removed in version 10.0 of the Android Gradle plugin.
+The legacy variant API is disabled by default in AGP 9.0, but can be re-enabled by adding 
+    android.newDsl=false
+to this project's gradle.properties file.
+For more information, see http://developer.android.com/build/r/new-dsl.
+
+To determine what is calling unitTestVariants, use -Pandroid.debug.obsoleteApi=true on the command line to display more information.
+Add android.sync.suppressAgpWarnings=DEPRECATED_DSL to the gradle.properties file to suppress this warning.
+w: ⚠️ Deprecated 'org.jetbrains.kotlin.android' plugin usage
+The 'org.jetbrains.kotlin.android' plugin in project ':app' is no longer required for Kotlin support since AGP 9.0.
+Solution: Remove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.
+See https://kotl.in/gradle/agp-built-in-kotlin for more details.
+
+
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugBuildConfig FROM-CACHE
+> Task :app:generateDebugResources FROM-CACHE
+> Task :app:packageDebugResources FROM-CACHE
+> Task :app:processDebugNavigationResources FROM-CACHE
+> Task :app:parseDebugLocalResources FROM-CACHE
+> Task :app:generateDebugRFile FROM-CACHE
+> Task :app:kspDebugKotlin FROM-CACHE
+> Task :app:compileDebugKotlin FROM-CACHE
+> Task :app:javaPreCompileDebug FROM-CACHE
+> Task :app:compileDebugJavaWithJavac FROM-CACHE
+> Task :app:mapDebugSourceSetPaths
+> Task :app:checkDebugAarMetadata
+> Task :app:compileDebugNavigationResources FROM-CACHE
+> Task :app:mergeDebugResources FROM-CACHE
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug FROM-CACHE
+> Task :app:processDebugMainManifest FROM-CACHE
+> Task :app:processDebugManifest FROM-CACHE
+> Task :app:processDebugManifestForPackage FROM-CACHE
+> Task :app:processDebugResources FROM-CACHE
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest FROM-CACHE
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:processDebugJavaRes
+> Task :app:kspDebugUnitTestKotlin SKIPPED
+> Task :app:compileDebugUnitTestKotlin FROM-CACHE
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processDebugUnitTestJavaRes
+> Task :app:testDebugUnitTest FROM-CACHE
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796112079117.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/subrunner-android/subrunner-android/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 11s
+27 actionable tasks: 7 executed, 20 from cache
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.7.0/userguide/configuration_cache_enabling.html
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.7.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :app
+WARNING: The option setting 'android.builtInKotlin=false' is deprecated.
+The current default is 'true'.
+It will be removed in version 10.0 of the Android Gradle plugin.
+Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
+WARNING: The option setting 'android.newDsl=false' is deprecated.
+The current default is 'true'.
+It will be removed in version 10.0 of the Android Gradle plugin.
+Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
+WARNING: API 'applicationVariants' is obsolete and has been replaced with 'AndroidComponentsExtension'.
+It will be removed in version 10.0 of the Android Gradle plugin.
+The legacy variant API is disabled by default in AGP 9.0, but can be re-enabled by adding 
+    android.newDsl=false
+to this project's gradle.properties file.
+For more information, see http://developer.android.com/build/r/new-dsl.
+
+To determine what is calling applicationVariants, use -Pandroid.debug.obsoleteApi=true on the command line to display more information.
+Add android.sync.suppressAgpWarnings=DEPRECATED_DSL to the gradle.properties file to suppress this warning.
+WARNING: API 'testVariants' is obsolete and has been replaced with 'AndroidComponentsExtension'.
+It will be removed in version 10.0 of the Android Gradle plugin.
+The legacy variant API is disabled by default in AGP 9.0, but can be re-enabled by adding 
+    android.newDsl=false
+to this project's gradle.properties file.
+For more information, see http://developer.android.com/build/r/new-dsl.
+
+To determine what is calling testVariants, use -Pandroid.debug.obsoleteApi=true on the command line to display more information.
+Add android.sync.suppressAgpWarnings=DEPRECATED_DSL to the gradle.properties file to suppress this warning.
+WARNING: API 'unitTestVariants' is obsolete and has been replaced with 'AndroidComponentsExtension'.
+It will be removed in version 10.0 of the Android Gradle plugin.
+The legacy variant API is disabled by default in AGP 9.0, but can be re-enabled by adding 
+    android.newDsl=false
+to this project's gradle.properties file.
+For more information, see http://developer.android.com/build/r/new-dsl.
+
+To determine what is calling unitTestVariants, use -Pandroid.debug.obsoleteApi=true on the command line to display more information.
+Add android.sync.suppressAgpWarnings=DEPRECATED_DSL to the gradle.properties file to suppress this warning.
+w: ⚠️ Deprecated 'org.jetbrains.kotlin.android' plugin usage
+The 'org.jetbrains.kotlin.android' plugin in project ':app' is no longer required for Kotlin support since AGP 9.0.
+Solution: Remove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.
+See https://kotl.in/gradle/agp-built-in-kotlin for more details.
+
+
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:generateDebugBuildConfig UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:processDebugNavigationResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:generateDebugRFile UP-TO-DATE
+> Task :app:kspDebugKotlin UP-TO-DATE
+> Task :app:compileDebugKotlin UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:compileDebugJavaWithJavac UP-TO-DATE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets FROM-CACHE
+> Task :app:generateDebugGlobalSynthetics FROM-CACHE
+> Task :app:processDebugJavaRes UP-TO-DATE
+> Task :app:desugarDebugFileDependencies FROM-CACHE
+> Task :app:checkDebugDuplicateClasses
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:mergeExtDexDebug FROM-CACHE
+> Task :app:mergeLibDexDebug FROM-CACHE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:compileDebugNavigationResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:mergeDebugJavaResource
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :app:dexBuilderDebug FROM-CACHE
+> Task :app:mergeProjectDexDebug FROM-CACHE
+> Task :app:mergeDebugJniLibFolders
+> Task :app:mergeDebugNativeLibs
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:mergeReleaseJniLibFolders
+> Task :app:buildKotlinToolingMetadata
+> Task :app:generateReleaseBuildConfig FROM-CACHE
+> Task :app:checkReleaseDuplicateClasses
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libbox.so, libdatastore_shared_counter.so. Run with --info option to learn more.
+
+> Task :app:generateReleaseResources FROM-CACHE
+> Task :app:mergeReleaseNativeLibs
+> Task :app:packageReleaseResources FROM-CACHE
+> Task :app:processReleaseNavigationResources FROM-CACHE
+> Task :app:parseReleaseLocalResources FROM-CACHE
+> Task :app:generateReleaseRFile FROM-CACHE
+> Task :app:kspReleaseKotlin FROM-CACHE
+> Task :app:compileReleaseKotlin FROM-CACHE
+> Task :app:javaPreCompileRelease FROM-CACHE
+> Task :app:compileReleaseJavaWithJavac FROM-CACHE
+
+> Task :app:packageDebug
+There are no .so files available to package in the APK for mips64.
+There are no .so files available to package in the APK for armeabi.
+There are no .so files available to package in the APK for riscv64.
+There are no .so files available to package in the APK for mips.
+
+> Task :app:mergeReleaseArtProfile
+> Task :app:checkReleaseAarMetadata
+> Task :app:mapReleaseSourceSetPaths
+> Task :app:compileReleaseNavigationResources FROM-CACHE
+
+> Task :app:stripReleaseDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libbox.so, libdatastore_shared_counter.so. Run with --info option to learn more.
+
+> Task :app:mergeReleaseResources FROM-CACHE
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksRelease FROM-CACHE
+> Task :app:processReleaseMainManifest FROM-CACHE
+> Task :app:processReleaseManifest FROM-CACHE
+> Task :app:extractReleaseNativeSymbolTables FROM-CACHE
+> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:processReleaseManifestForPackage FROM-CACHE
+> Task :app:processReleaseResources FROM-CACHE
+> Task :app:expandReleaseArtProfileWildcards FROM-CACHE
+> Task :app:extractProguardFiles
+> Task :app:mergeReleaseGeneratedProguardFiles
+> Task :app:processReleaseJavaRes
+> Task :app:mergeReleaseStartupProfile
+> Task :app:produceReleaseComposeMapping FROM-CACHE
+> Task :app:reportReleaseComposeMappingErrors
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseAssets
+> Task :app:compressReleaseAssets FROM-CACHE
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+> Task :app:optimizeReleaseResources FROM-CACHE
+> Task :app:validateSigningRelease
+> Task :app:writeReleaseAppMetadata
+> Task :app:writeReleaseSigningConfigVersions
+> Task :app:mergeReleaseJavaResource
+> Task :app:minifyReleaseWithR8 FROM-CACHE
+> Task :app:mergeReleaseComposeMapping FROM-CACHE
+> Task :app:compileReleaseArtProfile FROM-CACHE
+
+> Task :app:packageRelease
+There are no .so files available to package in the APK for mips64.
+There are no .so files available to package in the APK for riscv64.
+There are no .so files available to package in the APK for armeabi.
+There are no .so files available to package in the APK for mips.
+
+> Task :app:createReleaseApkListingFileRedirect
+> Task :app:assembleRelease
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1796112090432.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/subrunner-android/subrunner-android/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 17s
+86 actionable tasks: 33 executed, 32 from cache, 21 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.7.0/userguide/configuration_cache_enabling.html
+build-tools: /usr/local/lib/android/sdk/build-tools/37.0.0
+=== app/build/outputs/apk/debug/SubRunner-1.0.0-arm64-v8a-debug.apk ===
+-rw-r--r-- 1 runner runner 93161372 Dec  1 08:01 app/build/outputs/apk/debug/SubRunner-1.0.0-arm64-v8a-debug.apk
+10d242b0230d7049f438c0efbaf8a2993872aded0da2150fd9f69b3d5e287168  app/build/outputs/apk/debug/SubRunner-1.0.0-arm64-v8a-debug.apk
+package: name='ir.subrunner.app.debug' versionCode='1' versionName='1.0.0-debug' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
+targetSdkVersion:'36'
+native-code: 'arm64-v8a'
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+    10096  1981-01-01 01:01   lib/arm64-v8a/libandroidx.graphics.path.so
+ 70588384  1981-01-01 01:01   lib/arm64-v8a/libbox.so
+     7112  1981-01-01 01:01   lib/arm64-v8a/libdatastore_shared_counter.so
+=== app/build/outputs/apk/debug/SubRunner-1.0.0-armeabi-debug.apk ===
+-rw-r--r-- 1 runner runner 22530229 Dec  1 08:01 app/build/outputs/apk/debug/SubRunner-1.0.0-armeabi-debug.apk
+69f58ff57cc10af1f90104512d23055aa31f8762b3e1cbe06cae3c22ee9170bd  app/build/outputs/apk/debug/SubRunner-1.0.0-armeabi-debug.apk
+package: name='ir.subrunner.app.debug' versionCode='1' versionName='1.0.0-debug' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
+targetSdkVersion:'36'
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+=== app/build/outputs/apk/debug/SubRunner-1.0.0-armeabi-v7a-debug.apk ===
+-rw-r--r-- 1 runner runner 88603930 Dec  1 08:01 app/build/outputs/apk/debug/SubRunner-1.0.0-armeabi-v7a-debug.apk
+a4dafb5e0b2657d7a598ec2c69267ef3d4a68b46d712c445c3dff1a5f061d5b1  app/build/outputs/apk/debug/SubRunner-1.0.0-armeabi-v7a-debug.apk
+package: name='ir.subrunner.app.debug' versionCode='1' versionName='1.0.0-debug' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
+targetSdkVersion:'36'
+native-code: 'armeabi-v7a'
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+     7252  1981-01-01 01:01   lib/armeabi-v7a/libandroidx.graphics.path.so
+ 66028228  1981-01-01 01:01   lib/armeabi-v7a/libbox.so
+     4416  1981-01-01 01:01   lib/armeabi-v7a/libdatastore_shared_counter.so
+=== app/build/outputs/apk/debug/SubRunner-1.0.0-mips-debug.apk ===
+-rw-r--r-- 1 runner runner 22530229 Dec  1 08:01 app/build/outputs/apk/debug/SubRunner-1.0.0-mips-debug.apk
+69f58ff57cc10af1f90104512d23055aa31f8762b3e1cbe06cae3c22ee9170bd  app/build/outputs/apk/debug/SubRunner-1.0.0-mips-debug.apk
+package: name='ir.subrunner.app.debug' versionCode='1' versionName='1.0.0-debug' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
+targetSdkVersion:'36'
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+=== app/build/outputs/apk/debug/SubRunner-1.0.0-mips64-debug.apk ===
+-rw-r--r-- 1 runner runner 22530229 Dec  1 08:01 app/build/outputs/apk/debug/SubRunner-1.0.0-mips64-debug.apk
+69f58ff57cc10af1f90104512d23055aa31f8762b3e1cbe06cae3c22ee9170bd  app/build/outputs/apk/debug/SubRunner-1.0.0-mips64-debug.apk
+package: name='ir.subrunner.app.debug' versionCode='1' versionName='1.0.0-debug' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
+targetSdkVersion:'36'
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+=== app/build/outputs/apk/debug/SubRunner-1.0.0-riscv64-debug.apk ===
+-rw-r--r-- 1 runner runner 22530229 Dec  1 08:01 app/build/outputs/apk/debug/SubRunner-1.0.0-riscv64-debug.apk
+69f58ff57cc10af1f90104512d23055aa31f8762b3e1cbe06cae3c22ee9170bd  app/build/outputs/apk/debug/SubRunner-1.0.0-riscv64-debug.apk
+package: name='ir.subrunner.app.debug' versionCode='1' versionName='1.0.0-debug' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
+targetSdkVersion:'36'
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+=== app/build/outputs/apk/debug/SubRunner-1.0.0-universal-debug.apk ===
+-rw-r--r-- 1 runner runner 159303283 Dec  1 08:01 app/build/outputs/apk/debug/SubRunner-1.0.0-universal-debug.apk
+373596afc6299e841fe441e7f58576e35deed564b84fbbdbb191fda56e904ac8  app/build/outputs/apk/debug/SubRunner-1.0.0-universal-debug.apk
+package: name='ir.subrunner.app.debug' versionCode='1' versionName='1.0.0-debug' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
+targetSdkVersion:'36'
+native-code: 'arm64-v8a' 'armeabi-v7a' 'x86' 'x86_64'
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+    10096  1981-01-01 01:01   lib/arm64-v8a/libandroidx.graphics.path.so
+ 70588384  1981-01-01 01:01   lib/arm64-v8a/libbox.so
+     7112  1981-01-01 01:01   lib/arm64-v8a/libdatastore_shared_counter.so
+     7252  1981-01-01 01:01   lib/armeabi-v7a/libandroidx.graphics.path.so
+ 66028228  1981-01-01 01:01   lib/armeabi-v7a/libbox.so
+     4416  1981-01-01 01:01   lib/armeabi-v7a/libdatastore_shared_counter.so
+     9284  1981-01-01 01:01   lib/x86/libandroidx.graphics.path.so
+     5148  1981-01-01 01:01   lib/x86/libdatastore_shared_counter.so
+    10760  1981-01-01 01:01   lib/x86_64/libandroidx.graphics.path.so
+     6224  1981-01-01 01:01   lib/x86_64/libdatastore_shared_counter.so
+=== app/build/outputs/apk/debug/SubRunner-1.0.0-x86-debug.apk ===
+-rw-r--r-- 1 runner runner 22560671 Dec  1 08:01 app/build/outputs/apk/debug/SubRunner-1.0.0-x86-debug.apk
+86882695c576c8e6dd2e150b907ef72953fe6f13586a59b8f7a127c1840075fb  app/build/outputs/apk/debug/SubRunner-1.0.0-x86-debug.apk
+package: name='ir.subrunner.app.debug' versionCode='1' versionName='1.0.0-debug' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
+targetSdkVersion:'36'
+native-code: 'x86'
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+     9284  1981-01-01 01:01   lib/x86/libandroidx.graphics.path.so
+     5148  1981-01-01 01:01   lib/x86/libdatastore_shared_counter.so
+=== app/build/outputs/apk/debug/SubRunner-1.0.0-x86_64-debug.apk ===
+-rw-r--r-- 1 runner runner 22561753 Dec  1 08:01 app/build/outputs/apk/debug/SubRunner-1.0.0-x86_64-debug.apk
+23b7358c748e0bbb446a325e5ebcc9bfed55e1e55f6cd33e0116364446acfa6e  app/build/outputs/apk/debug/SubRunner-1.0.0-x86_64-debug.apk
+package: name='ir.subrunner.app.debug' versionCode='1' versionName='1.0.0-debug' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
+targetSdkVersion:'36'
+native-code: 'x86_64'
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+    10760  1981-01-01 01:01   lib/x86_64/libandroidx.graphics.path.so
+     6224  1981-01-01 01:01   lib/x86_64/libdatastore_shared_counter.so
+=== app/build/outputs/apk/release/SubRunner-1.0.0-arm64-v8a-release.apk ===
+-rw-r--r-- 1 runner runner 73033700 Dec  1 08:01 app/build/outputs/apk/release/SubRunner-1.0.0-arm64-v8a-release.apk
+f9e095fe45daa7e9bb8b976040042ee57181013fe6f5eaf9e9ae2fb402869936  app/build/outputs/apk/release/SubRunner-1.0.0-arm64-v8a-release.apk
+package: name='ir.subrunner.app' versionCode='1' versionName='1.0.0' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
+targetSdkVersion:'36'
+native-code: 'arm64-v8a'
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+    10096  1981-01-01 01:01   lib/arm64-v8a/libandroidx.graphics.path.so
+ 70588384  1981-01-01 01:01   lib/arm64-v8a/libbox.so
+     7112  1981-01-01 01:01   lib/arm64-v8a/libdatastore_shared_counter.so
+=== app/build/outputs/apk/release/SubRunner-1.0.0-armeabi-release.apk ===
+-rw-r--r-- 1 runner runner 2398781 Dec  1 08:01 app/build/outputs/apk/release/SubRunner-1.0.0-armeabi-release.apk
+211f2c4c1319fd3afc26726989d683a5e4b21fe9b7a5b250e2ea210039819bc1  app/build/outputs/apk/release/SubRunner-1.0.0-armeabi-release.apk
+package: name='ir.subrunner.app' versionCode='1' versionName='1.0.0' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
+targetSdkVersion:'36'
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+=== app/build/outputs/apk/release/SubRunner-1.0.0-armeabi-v7a-release.apk ===
+-rw-r--r-- 1 runner runner 68476258 Dec  1 08:01 app/build/outputs/apk/release/SubRunner-1.0.0-armeabi-v7a-release.apk
+ee225a0029cfa5fc40fa3db30e3460e36bfef57d87dde3a79ead4c584515fb22  app/build/outputs/apk/release/SubRunner-1.0.0-armeabi-v7a-release.apk
+package: name='ir.subrunner.app' versionCode='1' versionName='1.0.0' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
+targetSdkVersion:'36'
+native-code: 'armeabi-v7a'
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+     7252  1981-01-01 01:01   lib/armeabi-v7a/libandroidx.graphics.path.so
+ 66028228  1981-01-01 01:01   lib/armeabi-v7a/libbox.so
+     4416  1981-01-01 01:01   lib/armeabi-v7a/libdatastore_shared_counter.so
+=== app/build/outputs/apk/release/SubRunner-1.0.0-mips-release.apk ===
+-rw-r--r-- 1 runner runner 2398781 Dec  1 08:01 app/build/outputs/apk/release/SubRunner-1.0.0-mips-release.apk
+211f2c4c1319fd3afc26726989d683a5e4b21fe9b7a5b250e2ea210039819bc1  app/build/outputs/apk/release/SubRunner-1.0.0-mips-release.apk
+package: name='ir.subrunner.app' versionCode='1' versionName='1.0.0' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
+targetSdkVersion:'36'
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+=== app/build/outputs/apk/release/SubRunner-1.0.0-mips64-release.apk ===
+-rw-r--r-- 1 runner runner 2398781 Dec  1 08:01 app/build/outputs/apk/release/SubRunner-1.0.0-mips64-release.apk
+211f2c4c1319fd3afc26726989d683a5e4b21fe9b7a5b250e2ea210039819bc1  app/build/outputs/apk/release/SubRunner-1.0.0-mips64-release.apk
+package: name='ir.subrunner.app' versionCode='1' versionName='1.0.0' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
+targetSdkVersion:'36'
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+=== app/build/outputs/apk/release/SubRunner-1.0.0-riscv64-release.apk ===
+-rw-r--r-- 1 runner runner 2398781 Dec  1 08:01 app/build/outputs/apk/release/SubRunner-1.0.0-riscv64-release.apk
+211f2c4c1319fd3afc26726989d683a5e4b21fe9b7a5b250e2ea210039819bc1  app/build/outputs/apk/release/SubRunner-1.0.0-riscv64-release.apk
+package: name='ir.subrunner.app' versionCode='1' versionName='1.0.0' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
+targetSdkVersion:'36'
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+=== app/build/outputs/apk/release/SubRunner-1.0.0-universal-release.apk ===
+-rw-r--r-- 1 runner runner 139175611 Dec  1 08:01 app/build/outputs/apk/release/SubRunner-1.0.0-universal-release.apk
+0914692d8e75355dd21b755ca8b3d1adbc4a243625de57621259aa86f2f3fd8b  app/build/outputs/apk/release/SubRunner-1.0.0-universal-release.apk
+package: name='ir.subrunner.app' versionCode='1' versionName='1.0.0' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
+targetSdkVersion:'36'
+native-code: 'arm64-v8a' 'armeabi-v7a' 'x86' 'x86_64'
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+    10096  1981-01-01 01:01   lib/arm64-v8a/libandroidx.graphics.path.so
+ 70588384  1981-01-01 01:01   lib/arm64-v8a/libbox.so
+     7112  1981-01-01 01:01   lib/arm64-v8a/libdatastore_shared_counter.so
+     7252  1981-01-01 01:01   lib/armeabi-v7a/libandroidx.graphics.path.so
+ 66028228  1981-01-01 01:01   lib/armeabi-v7a/libbox.so
+     4416  1981-01-01 01:01   lib/armeabi-v7a/libdatastore_shared_counter.so
+     9284  1981-01-01 01:01   lib/x86/libandroidx.graphics.path.so
+     5148  1981-01-01 01:01   lib/x86/libdatastore_shared_counter.so
+    10760  1981-01-01 01:01   lib/x86_64/libandroidx.graphics.path.so
+     6224  1981-01-01 01:01   lib/x86_64/libdatastore_shared_counter.so
+=== app/build/outputs/apk/release/SubRunner-1.0.0-x86-release.apk ===
+-rw-r--r-- 1 runner runner 2432999 Dec  1 08:01 app/build/outputs/apk/release/SubRunner-1.0.0-x86-release.apk
+f9f9678dd2078121bf042b02d370c46582fca035710a1fe85aa708324c5bc5ad  app/build/outputs/apk/release/SubRunner-1.0.0-x86-release.apk
+package: name='ir.subrunner.app' versionCode='1' versionName='1.0.0' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
+targetSdkVersion:'36'
+native-code: 'x86'
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+     9284  1981-01-01 01:01   lib/x86/libandroidx.graphics.path.so
+     5148  1981-01-01 01:01   lib/x86/libdatastore_shared_counter.so
+=== app/build/outputs/apk/release/SubRunner-1.0.0-x86_64-release.apk ===
+-rw-r--r-- 1 runner runner 2434081 Dec  1 08:01 app/build/outputs/apk/release/SubRunner-1.0.0-x86_64-release.apk
+30fa9aad5effa0397c2ee23cebe7f37b1d02c8de48e46de8d4bc1edd128dd051  app/build/outputs/apk/release/SubRunner-1.0.0-x86_64-release.apk
+package: name='ir.subrunner.app' versionCode='1' versionName='1.0.0' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
+targetSdkVersion:'36'
+native-code: 'x86_64'
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+    10760  1981-01-01 01:01   lib/x86_64/libandroidx.graphics.path.so
+     6224  1981-01-01 01:01   lib/x86_64/libdatastore_shared_counter.so
+=== unit test summary ===
+tests=20 failures=0 errors=0 skipped=0
+RESULT: PASS
+=== dist ===
+total 274120
+-rw-r--r-- 1 runner runner      1504 Dec  1 08:01 BUILD_INFO.txt
+-rw-r--r-- 1 runner runner       296 Dec  1 08:01 SHA256SUMS.txt
+-rw-r--r-- 1 runner runner  73033700 Dec  1 08:01 SubRunner-arm64-v8a-release.apk
+-rw-r--r-- 1 runner runner  68476258 Dec  1 08:01 SubRunner-armeabi-v7a-release.apk
+-rw-r--r-- 1 runner runner 139175611 Dec  1 08:01 SubRunner-universal-release.apk
+=== SHA256SUMS.txt ===
+f9e095fe45daa7e9bb8b976040042ee57181013fe6f5eaf9e9ae2fb402869936  SubRunner-arm64-v8a-release.apk
+ee225a0029cfa5fc40fa3db30e3460e36bfef57d87dde3a79ead4c584515fb22  SubRunner-armeabi-v7a-release.apk
+0914692d8e75355dd21b755ca8b3d1adbc4a243625de57621259aa86f2f3fd8b  SubRunner-universal-release.apk
+project: ir.subrunner.app
+commit: 124520a53af99a823bf876f505ea04eaf4130131
+run: 46603075442
+signing: false (false = Android debug identity, replace with an owner keystore)
+
+=== dist/SubRunner-arm64-v8a-release.apk ===
+-rw-r--r-- 1 runner runner 73033700 Dec  1 08:01 dist/SubRunner-arm64-v8a-release.apk
+V2 Signer: certificate DN: C=US, O=Android, CN=Android Debug
+V2 Signer: certificate SHA-256 digest: 8da94e5ae726e93d6722d85ec06e24757d8e26a0472fc7cadd909b5f21503ab4
+V2 Signer: certificate SHA-1 digest: 3130aec5a4bc5bd61b99c5aab8ff1c4738d91eab
+V2 Signer: certificate MD5 digest: 0bda3b6bf59b1587b3809e59ebfca0b3
+=== dist/SubRunner-armeabi-v7a-release.apk ===
+-rw-r--r-- 1 runner runner 68476258 Dec  1 08:01 dist/SubRunner-armeabi-v7a-release.apk
+V2 Signer: certificate DN: C=US, O=Android, CN=Android Debug
+V2 Signer: certificate SHA-256 digest: 8da94e5ae726e93d6722d85ec06e24757d8e26a0472fc7cadd909b5f21503ab4
+V2 Signer: certificate SHA-1 digest: 3130aec5a4bc5bd61b99c5aab8ff1c4738d91eab
+V2 Signer: certificate MD5 digest: 0bda3b6bf59b1587b3809e59ebfca0b3
+=== dist/SubRunner-universal-release.apk ===
+-rw-r--r-- 1 runner runner 139175611 Dec  1 08:01 dist/SubRunner-universal-release.apk
+V2 Signer: certificate DN: C=US, O=Android, CN=Android Debug
+V2 Signer: certificate SHA-256 digest: 8da94e5ae726e93d6722d85ec06e24757d8e26a0472fc7cadd909b5f21503ab4
+V2 Signer: certificate SHA-1 digest: 3130aec5a4bc5bd61b99c5aab8ff1c4738d91eab
+V2 Signer: certificate MD5 digest: 0bda3b6bf59b1587b3809e59ebfca0b3
