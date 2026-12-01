@@ -151,6 +151,54 @@ jobs:
               print("OK java bindings present")
           PY
 
+      - name: Strip libbox native libraries
+        run: |
+          set -uo pipefail
+          LLVM_STRIP="$(ls -d "${ANDROID_NDK_HOME}"/toolchains/llvm/prebuilt/*/bin/llvm-strip 2>/dev/null | head -1)"
+          LLVM_NM="$(dirname "${LLVM_STRIP}")/llvm-nm"
+          if [ ! -x "${LLVM_STRIP}" ]; then
+            echo "FATAL: llvm-strip not found in NDK" | tee -a "$LOG_FILE"
+            exit 1
+          fi
+          echo "stripping with: ${LLVM_STRIP}" | tee -a "$LOG_FILE"
+          python3 - "${LLVM_STRIP}" "${LLVM_NM}" <<'PY' 2>&1 | tee -a "$LOG_FILE"
+          import os, subprocess, sys, tempfile, zipfile
+          strip_bin, nm_bin = sys.argv[1], sys.argv[2]
+          aar = "libbox-build/libbox.aar"
+          with zipfile.ZipFile(aar) as src:
+              entries = [(info, src.read(info.filename)) for info in src.infolist()]
+          out = []
+          for info, data in entries:
+              if info.filename.startswith("jni/") and info.filename.endswith(".so"):
+                  with tempfile.NamedTemporaryFile(suffix=".so", delete=False) as tmp:
+                      tmp.write(data)
+                      path = tmp.name
+                  try:
+                      before = len(data)
+                      subprocess.run([strip_bin, "--strip-unneeded", path], check=True)
+                      stripped = open(path, "rb").read()
+                      # JNI entry points must survive stripping, otherwise the engine cannot load.
+                      syms = subprocess.run([nm_bin, "-D", "--defined-only", path],
+                                            check=True, capture_output=True, text=True).stdout
+                      jni = [line for line in syms.splitlines() if "Java_io_nekohasekai_libbox" in line]
+                      if not jni:
+                          raise SystemExit(f"stripping removed JNI symbols from {info.filename}")
+                      print(f"OK {info.filename}: {before} -> {len(stripped)} bytes, "
+                            f"{len(jni)} JNI symbols kept")
+                      data = stripped
+                  finally:
+                      os.unlink(path)
+              out.append((info, data))
+          tmpdir = os.path.dirname(os.path.abspath(aar))
+          rebuilt = os.path.join(tmpdir, "libbox.stripped.aar")
+          with zipfile.ZipFile(rebuilt, "w") as dst:
+              for info, data in out:
+                  dst.writestr(info, data)
+          os.replace(rebuilt, aar)
+          print(f"rebuilt AAR size={os.path.getsize(aar)} bytes")
+          PY
+          exit ${PIPESTATUS[0]}
+
       - name: Upload libbox AAR
         uses: actions/upload-artifact@v4
         with:
@@ -275,6 +323,22 @@ jobs:
           SIGNED: ${{ steps.signing.outputs.signed }}
         run: |
           set -uo pipefail
+          {
+            echo "=== unit test summary ==="
+            python3 - <<'PY'
+import glob, xml.etree.ElementTree as ET
+total = failures = errors = skipped = 0
+for path in sorted(glob.glob("app/build/test-results/testDebugUnitTest/*.xml")):
+    root = ET.parse(path).getroot()
+    total += int(root.get("tests", 0))
+    failures += int(root.get("failures", 0))
+    errors += int(root.get("errors", 0))
+    skipped += int(root.get("skipped", 0))
+print(f"tests={total} failures={failures} errors={errors} skipped={skipped}")
+print("RESULT: " + ("PASS" if failures == 0 and errors == 0 and total > 0 else "FAIL"))
+PY
+            echo "=== dist ==="
+          } 2>&1 | tee -a "$LOG_FILE"
           mkdir -p dist
           for apk in $(find app/build/outputs/apk -name '*.apk' | sort); do
             name="$(basename "$apk")"
@@ -286,7 +350,8 @@ jobs:
             esac
             cp "$apk" "dist/$name"
           done
-          (cd dist && sha256sum *.apk > SHA256SUMS.txt && cat SHA256SUMS.txt)
+          (cd dist && sha256sum *.apk > SHA256SUMS.txt)
+          { ls -l dist; echo "=== SHA256SUMS.txt ==="; cat dist/SHA256SUMS.txt; } 2>&1 | tee -a "$LOG_FILE"
           cp "$LOG_FILE" dist/build-log.txt || true
 
       - name: Upload APKs
