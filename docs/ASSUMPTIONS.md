@@ -57,4 +57,5 @@ Every assumption that shaped the implementation, and what would falsify it.
 * It is **not** assumed that the owner's real configuration was ever available to the agent. The
   integration test that needs it is marked optional and skipped when the secret is absent.
 * It is **not** assumed that an APK built with the debug identity is a release build. CI labels that
-  output `release-TESTKEY` and `RELEASE.md` explains what is missing.
+  are signed with the Android debug identity (`BUILD_INFO.txt` in the artifact names the signer),
+  and `RELEASE.md` explains what is missing.

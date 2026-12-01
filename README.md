@@ -19,7 +19,7 @@ nodes and routes device traffic through the one you choose.
 | --- | --- |
 | Engine | sing-box `v1.14.6` (`a713aee`), built in CI from pinned source with gomobile `v0.1.13` |
 | Build | GitHub Actions (`Android CI`) — see `docs/TEST_REPORT.md` for the last verified run |
-| Signed APK | produced by CI; `release-TESTKEY` when no owner keystore is configured |
+| Signed APK | produced by CI; signed with the Android debug identity until an owner keystore is configured (`BUILD_INFO.txt` names the signer) |
 | Device target | POCO X6 Pro `23122PCD1G`, Android 16 (API 36), arm64-v8a, unrooted |
 | Tests on a physical device | **not performed by the agent** — see `docs/TEST_REPORT.md` |
 
@@ -49,7 +49,7 @@ button. If a feature cannot work, it is documented in `docs/LIMITATIONS.md` inst
 4. برنامه را باز کنید، اطلاعیه‌ی نخستین اجرا را بپذیرید، منابع را به‌روزرسانی و «تست نودها» را بزنید،
    سپس یکی از نودهای `PASSED` را وصل کنید.
 
-اگر APK با کلید `release-TESTKEY` امضا شده باشد، اندروید آن را «نسخه‌ی آزمایشی» می‌داند؛ برای
+اگر APK با هویت دیباگ اندروید امضا شده باشد (`BUILD_INFO.txt` این را می‌گوید)، برای
 نصب روی دستگاه شخصی مشکلی ندارد، اما برای انتشار عمومی باید کلید مالک تنظیم شود
 (`docs/RELEASE.md`).
 

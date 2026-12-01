@@ -45,8 +45,8 @@ intentionally rebuilds the engine.
 | targetSdk / minSdk | 36 / 26 |
 | Application id | `ir.subrunner.app` |
 | BuildConfig | `SING_BOX_VERSION`, `SING_BOX_COMMIT`, `BUILD_CHANNEL` |
-| Outputs | `SubRunner-<version>-universal-release.apk`, `-arm64-v8a-release.apk`, `-armeabi-v7a-release.apk`, `SHA256SUMS.txt` |
-| Signer suffix | `release` (owner keystore) or `release-TESTKEY` (debug identity) |
+| Outputs | `SubRunner-universal-release.apk`, `SubRunner-arm64-v8a-release.apk`, `SubRunner-armeabi-v7a-release.apk`, `SHA256SUMS.txt`, `BUILD_INFO.txt` |
+| Signer | the owner keystore when its secrets exist, otherwise the Android debug identity — recorded in `BUILD_INFO.txt` with the certificate SHA-256 |
 
 ## Third-party Java/Kotlin dependencies
 

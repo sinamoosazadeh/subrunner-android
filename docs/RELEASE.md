@@ -2,15 +2,26 @@
 
 ## What CI produces
 
-| Artifact | Contents |
-| --- | --- |
-| `SubRunner-<version>-universal-release.apk` | both ABIs in one APK |
-| `SubRunner-<version>-arm64-v8a-release.apk` | POCO X6 Pro / any arm64 device (smaller) |
-| `SubRunner-<version>-armeabi-v7a-release.apk` | 32-bit ARM devices |
-| `SHA256SUMS.txt` | checksums of the three APKs above |
+| Artifact | Contents | Size (run 46600563265) |
+| --- | --- | --- |
+| `SubRunner-universal-release.apk` | both ABIs in one APK | 139,175,611 B |
+| `SubRunner-arm64-v8a-release.apk` | POCO X6 Pro / any arm64 device | 73,033,700 B |
+| `SubRunner-armeabi-v7a-release.apk` | 32-bit ARM devices | 68,476,258 B |
+| `SHA256SUMS.txt` | checksums of the three APKs above | — |
+| `BUILD_INFO.txt` | commit, run id, signer DN and certificate SHA-256 | — |
 
-All four are attached to the workflow run; on a `workflow_dispatch` run with `publish_release: true`
-they are also attached to a GitHub Release.
+All five are attached to the workflow run as the `subrunner-apks` artifact; on a `workflow_dispatch`
+run with `publish_release: true` they are also attached to a GitHub Release.
+
+The signing block of the last verified run (`46600563265`, commit `c52d5a6`) is
+`signing: false`, i.e. the three APKs are signed with the **Android debug identity**. They install
+and run, but they are not store-quality and cannot be upgraded in place by a build signed with a
+different key. Set the four secrets below and re-run to get owner-signed APKs.
+
+The Engine job runs `llvm-strip --strip-unneeded` over `jni/*/libbox.so` and then asserts that the
+JNI symbol table survived (`Java_io_nekohasekai_libbox_*`, 1260 symbols). Measured effect on arm64:
+70,588,384 B before and after — the gomobile output carries no debug sections, so the ~70 MB engine
+binary is as small as this toolchain produces. That single library is why the arm64 APK is 73 MB.
 
 ## Signing
 
@@ -19,7 +30,8 @@ they are also attached to a GitHub Release.
 | `SUBRUNNER_KEYSTORE_BASE64` + passwords are set | **your** key | store-quality releases, stable updates |
 | secrets absent | Android debug identity | side-loading on your own device only |
 
-The APK filename says which one you got: `…-release.apk` or `…-release-TESTKEY.apk`.
+`BUILD_INFO.txt` inside the artifact states which identity was used and prints the signer
+certificate SHA-256, so the filename never has to be trusted.
 
 ### Creating the release key (once, on any machine that has a JDK)
 

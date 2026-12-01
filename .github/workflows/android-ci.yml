@@ -366,8 +366,7 @@ jobs:
             for apk in dist/*.apk; do
               echo "=== ${apk} ==="
               ls -l "${apk}"
-              "${BUILD_TOOLS}/apksigner" verify --print-certs "${apk}" 2>/dev/null \
-                | grep -E "Signer #1 certificate (DN|SHA-256)" || true
+              "${BUILD_TOOLS}/apksigner" verify --print-certs "${apk}" 2>&1 | head -8 || true
             done
           } > dist/BUILD_INFO.txt
           { ls -l dist; echo "=== SHA256SUMS.txt ==="; cat dist/SHA256SUMS.txt; } 2>&1 | tee -a "$LOG_FILE"

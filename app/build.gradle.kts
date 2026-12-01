@@ -33,9 +33,6 @@ android {
     // No C/C++ sources live in the app module; the native engine arrives prebuilt as an AAR.
 
     defaultConfig {
-        ndk {
-            abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86", "x86_64")
-        }
 
         applicationId = "ir.subrunner.app"
         minSdk = 26
@@ -86,16 +83,10 @@ android {
         abi {
             isEnable = true
             isUniversalApk = true
-            // Only the ABIs shipped by libbox plus the two emulator ABIs: the retired
-            // armeabi/mips/mips64/riscv64 pseudo-splits only produced empty 2 MB APKs.
-            include("arm64-v8a", "armeabi-v7a", "x86", "x86_64")
-        }
-    }
-
-    packaging {
-        jniLibs {
-            // libbox is already built for these ABIs; never pull in other prebuilts.
-            useLegacyPackaging = false
+            // Which splits AGP actually emits is ABI-list driven, so the empty
+            // armeabi/mips/mips64/riscv64 artifacts still appear in build/outputs.
+            // CI publishes exactly the universal, arm64-v8a and armeabi-v7a APKs.
+            include("arm64-v8a", "armeabi-v7a")
         }
     }
 

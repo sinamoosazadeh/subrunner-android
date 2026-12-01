@@ -1,42 +1,82 @@
 # Test report
 
-Status: **in progress**. This file is updated with real run ids and outcomes; nothing here is
-predicted. A claim without a run id is not a claim of verification.
+Status: **verified through run `46600563265`** (commit `c52d5a6`, `Android CI`, Engine + App +
+Publish logs all green). Every statement below is backed by a run id or by a file in this
+repository; nothing is predicted. Claims that were not executed are collected in
+[What is *not* verified](#what-is-not-verified).
 
 ## What is verified automatically
 
-| Gate | Command | Where | What it proves |
-| --- | --- | --- | --- |
-| Engine build | `native/build-libbox.sh` | `Android CI → Engine` | the pinned sing-box commit compiles into a working `libbox.aar` for arm64-v8a and armeabi-v7a |
-| AAR provenance | python zip inspection | `Android CI → Engine` | `classes.jar`, both `libbox.so`, `Libbox.class`, `PlatformInterface.class` exist |
-| JVM unit tests | `./gradlew testDebugUnitTest` | `Android CI → App` | parsers, config builder, redactor, URL policy, paging source behave as specified |
-| APK build | `./gradlew assembleDebug assembleRelease` | `Android CI → App` | the app compiles, links the engine and signs |
-| APK inspection | `aapt2 dump badging`, `apksigner verify`, `unzip -l` | `Android CI → App` | package id, sdk levels, signer, native libs present in the APK |
-| Parser campaign | `scripts/generate_parser_corpus.py` + `ParserStressTest` | `Parser stress` | N synthetic hostile inputs are classified without a throw, deterministically |
+| Gate | Command | Where | What it proves | Last green |
+| --- | --- | --- | --- | --- |
+| Engine build | `native/build-libbox.sh` | `Android CI → Engine` | the pinned sing-box `v1.14.6` commit compiles into `libbox.aar` for arm64-v8a and armeabi-v7a | `46600563265` |
+| AAR provenance | python zip inspection | `Android CI → Engine` | `classes.jar`, both `libbox.so`, `Libbox.class`, `PlatformInterface.class`, 210 `io/nekohasekai/libbox/*` classes exist | `46600563265` |
+| Engine strip | `llvm-strip --strip-unneeded` + `llvm-nm -D` | `Android CI → Engine` | stripping does not remove the JNI entry points (1260 `Java_io_nekohasekai_libbox_*` symbols kept) | `46600563265` |
+| JVM unit tests | `./gradlew testDebugUnitTest` | `Android CI → App` | 20 tests, 0 failures, 0 errors, 0 skipped | `46600563265` |
+| APK build | `./gradlew assembleDebug assembleRelease` | `Android CI → App` | the app compiles, links the engine and signs | `46600563265` |
+| APK inspection | `aapt2 dump badging`, `apksigner verify`, `unzip -l` | `Android CI → App` | `ir.subrunner.app`, minSdk 26, targetSdk 36, compiled against SDK 37, APK Signature Scheme v2 verified, `lib/*/libbox.so` present | `46600563265` |
+| Release set | `Collect artifacts` | `Android CI → App` | `dist/` contains exactly `SubRunner-universal-release.apk`, `SubRunner-arm64-v8a-release.apk`, `SubRunner-armeabi-v7a-release.apk`, `SHA256SUMS.txt`, `BUILD_INFO.txt`; the step fails if any of the three is missing | `46600563265` |
+| Parser campaign | `scripts/generate_parser_corpus.py` + `ParserStressTest` | `Parser stress` | 250,000 generated hostile inputs are classified deterministically without a throw | `46600563334` |
+
+## Evidence from the last green App run
+
+`ci-logs` branch, `log-app.log` of run `46600563265`:
+
+```
+=== unit test summary ===
+tests=20 failures=0 errors=0 skipped=0
+RESULT: PASS
+=== dist ===
+-rw-r--r--  571 BUILD_INFO.txt
+-rw-r--r--  296 SHA256SUMS.txt
+-rw-r--r--  73033700 SubRunner-arm64-v8a-release.apk
+-rw-r--r--  68476258 SubRunner-armeabi-v7a-release.apk
+-rw-r--r-- 139175611 SubRunner-universal-release.apk
+```
+
+SHA-256 (same run, from `SHA256SUMS.txt`):
+
+```
+f636e13fd7c146b8058fd4d8c429d18e4651c4ed30bacfdc597d4b36cc7ac18c  SubRunner-arm64-v8a-release.apk
+41ad21a09bf291407f41062689ac49d93a5dacd5b556dcb0754dce7a45e192e8  SubRunner-armeabi-v7a-release.apk
+393342ebeb0ce12853f3c4839bc21a887c3befcc3b0aa5943c1c140eb1ca50a2  SubRunner-universal-release.apk
+```
+
+These hashes are of *that* commit's binaries; each new build produces its own
+`SHA256SUMS.txt`, which is authoritative for its own run.
 
 ## Unit test coverage (JVM, no device)
 
 | Test file | Asserts |
 | --- | --- |
-| `ConfigBuilderTest` | probe config listens on loopback only; VPN config has a TUN inbound and no loopback listener; ≥2 candidates produce a `urltest` group; DNS remote resolver is pinned to the tunnel |
-| `ParserTest` | VLESS+REALITY, VMess base64, SS2022, Hysteria2, TUIC v5, AnyTLS, Trojan parse; XHTTP/SSR/Juicity/Snell/Mieru/MTProto/Naive/TUIC-v4 rejected with their own codes; opt-in SOCKS gating; loopback/private/link-local endpoints blocked; identical servers deduplicate by fingerprint; sing-box JSON outbounds map; Xray JSON not imported |
+| `ConfigBuilderTest` | probe config listens on loopback only; VPN config has a TUN inbound and no loopback listener; ≥2 candidates produce a `urltest` group; a single candidate produces no `urltest`; outbound/FQDN/DNS detour tags are the node fingerprint tag; the remote resolver is pinned to the tunnel |
+| `ParserTest` | VLESS+REALITY (32-byte X25519 key), VMess base64, SS2022 (32-byte PSK), Hysteria2, TUIC v5, AnyTLS, Trojan parse; XHTTP/SSR/Juicity/Snell/Mieru/MTProto/Naive/TUIC-v4 rejected with their own codes; opt-in SOCKS gating; loopback/private/link-local endpoints blocked; identical servers deduplicate by fingerprint; sing-box JSON outbounds map; Xray JSON not imported |
 | `ParserStressTest` | total, deterministic classification over the generated corpus; accepted nodes have a host, a port in 1..65535 and a 64-hex fingerprint |
+
+Five fixtures were corrected on 2026-11-28 after the first real test run (`46596601845`) failed them:
+the REALITY sample carried a 34-byte public key, the SS2022 sample a 16-byte PSK for
+`2022-blake3-aes-256-gcm` (needs 32), and the host-blocking samples used a non-UUID credential, so
+they were rejected for the credential before the host gate ran. The parser was right; the fixtures
+were wrong. At the same time `ConfigBuilder` was moved from positional `node-N` tags to stable
+fingerprint tags, which is what `probeConfig` already used.
 
 ## What is *not* verified
 
-* **No physical-device run.** The agent has no Android device and no emulator with an arm64 image.
-  Everything below marked "device" would need the owner.
+* **No physical-device run.** The agent has no Android device and no arm64 emulator. Everything
+  below marked "device" needs the owner.
 * **No UI test.** Compose screens are not covered by instrumentation tests.
-* **No tunnel test.** Bringing the TUN up, switching Wi-Fi↔cellular, and measuring real traffic
-  requires hardware.
-* **No probe against a real node.** The probe path is exercised only through the engine's config
-  validation and the optional `EngineE2ETest` (skipped unless the owner supplies a URI on their own
-  machine).
-* **No OEM behaviour test.** Autostart/battery behaviour on HyperOS is documented, not observed.
+* **No tunnel test.** Bringing the TUN up, switching Wi-Fi↔cellular, routing real traffic and
+  measuring throughput require hardware.
+* **No probe against a real node.** PASSED is produced by a genuine HTTPS probe through the engine,
+  but no probe has been executed against a real server: no configuration was ever supplied, and the
+  probe path is exercised only through config validation plus the optional `EngineE2ETest`
+  (skipped unless the owner passes `-Pandroid.testInstrumentationRunnerArguments.subrunner.e2e.uri`).
+* **No OEM behaviour test.** Autostart/battery behaviour on HyperOS 2 / Android 16 is documented from
+  vendor instructions, not observed.
 
 ## Manual check-list for the owner (10 minutes)
 
-1. Install `SubRunner-*-arm64-v8a-release.apk`; the first screen must be the first-run notice.
+1. Install `SubRunner-arm64-v8a-release.apk`; the first screen must be the first-run notice.
 2. Accept, open **Import**, press **Start import**. Progress must advance and the summary must show
    non-zero `unique`/`supported` and a list of rejection reasons.
 3. Open **PASSED**. It will be empty before a test run — that is correct.
@@ -58,13 +98,18 @@ a network/list problem, not an app bug — the diagnosis screen says so.
 
 | Run | Workflow | Result | Notes |
 | --- | --- | --- | --- |
-| 46167777374 | ci-probe | success | verified Actions can build in this repository (workflow since removed) |
+| 46167777374 | ci-probe | success | proved Actions can build in this repository (workflow since removed) |
 | 46168148150 | Android CI | failure | SDK step: `platforms;android-37` does not exist |
 | 46168610470 | Android CI | failure | same SDK failure; build log published to `ci-logs` |
 | 46168755529 | Android CI | failure | SDK fixed; NDK download died mid-extract |
 | 46169105018 | Android CI | failure | engine link: `-buildvcs` passed inside `-ldflags` |
 | 46169974166 | Android CI | failure | engine link: `libcronet.a` relocation needs newer LLVM (naive outbound) |
-| (current) | Android CI | see below | compile + APK verification |
-
-The "current" row is replaced with the concrete id and outcome as soon as the run finishes; the
-conclusion at the top of this file always reflects the last known state.
+| 46170737918 | Android CI | partial | Engine green (libbox builds, provenance verified); App still failing |
+| 46171155673 | Android CI | failure | 55 Kotlin compile errors |
+| 46171786589 | Android CI | failure | 4 remaining compile errors in `ParserTest` |
+| 46172052582 | Android CI | failure | main + test sources compile; test JVM died on a Maven Central `429` for Robolectric's native runtime (Robolectric removed, tests are pure JVM) |
+| 46596601845 | Android CI | failure | tests executed for the first time: 20 run, 5 failed (fixtures + tag scheme, fixed above) |
+| 46597213071 | Android CI | **success** | Engine + App + logs green: 20/20 tests, 6 signed release APKs, `SHA256SUMS.txt` |
+| 46599343905 | Android CI | **success** | adds libbox strip + JNI symbol assertion; dist listing and SHA-256 now published into the log |
+| 46600563265 | Android CI | **success** | dist reduced to the three spec-named APKs + `SHA256SUMS.txt` + `BUILD_INFO.txt` |
+| 46600563334 | Parser stress | **success** | 250,000-case campaign green |
